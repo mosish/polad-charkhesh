@@ -8,7 +8,7 @@ import { relatedComponents } from '../lib/catalog-quality';
 import { breadcrumbsFor } from '../domain/breadcrumbs';
 import {referenceMedia} from '../lib/reference-media';
 import { catalogHubs, catalogHubForPath, hubPath, productBelongsToHub, productHub } from '../domain/catalog-hubs';
-import { productHeading, productSpecifications } from '../domain/product-presentation';
+import { companyDatasheetPath, productHeading, productSpecifications } from '../domain/product-presentation';
 import { catalogHubGuides } from '../domain/catalog-hub-guides';
 import { ballBearingExamples, ballBearingIntro } from '../domain/ball-bearing-navigation';
 import { ballBearingLearning } from '../domain/ball-bearing-learning';
@@ -104,8 +104,9 @@ export function initialPublicHtml(
           )
           .join('') +
         '</ul>';
+    body += `<h2>${t('Product documents', 'مستندات محصول')}</h2><a href="${publicUrl(companyDatasheetPath(p))}">${t('Company datasheet (PDF)', 'دیتاشیت شرکت (PDF)')}</a>`;
     if (p.pdfUrl)
-      body += `<h2>${t('Product documents', 'مستندات محصول')}</h2><a href="${publicUrl(p.pdfUrl)}">${e(p.code)} PDF</a>`;
+      body += `<a href="${publicUrl(p.pdfUrl)}">${t('Manufacturer PDF', 'PDF سازنده')}</a>`;
     body +=
       `<h2>${t('Related components', 'قطعات مرتبط')}</h2>` +
       listing(relatedComponents(p, products)) +

@@ -3,6 +3,7 @@ import type { CompanyContactInfo } from '../domain/company';
 import { manufacturerResources } from './manufacturer-resources';
 import { jsPDF } from 'jspdf';
 import type { BearingProduct } from '../domain/product';
+import { productSpecifications, productWidthSymbol } from '../domain/product-presentation';
 export function buildDatasheet(
   p: BearingProduct,
   company: Pick<CompanyContactInfo, 'email' | 'primaryPhoneDisplayEn'>,
@@ -13,7 +14,7 @@ export function buildDatasheet(
     reference?: boolean;
   } = {},
 ) {
-  const pdf = new jsPDF();
+  const pdf = new jsPDF({ compress: true });
   const brandFont = options.fontBase64 ? 'IRANSans' : 'helvetica';
   if (options.fontBase64) {
     pdf.addFileToVFS('IRANSans.ttf', options.fontBase64);
@@ -23,7 +24,7 @@ export function buildDatasheet(
   pdf.setProperties({
     title: p.code + ' | Technical datasheet',
     author: 'Polad Charkhesh Arian Tak',
-    subject: 'Imported engineering catalog specifications',
+    subject: 'Company catalog summary',
   });
   const header = () => {
     pdf.setFillColor(21, 36, 67);
@@ -73,27 +74,19 @@ export function buildDatasheet(
       86,
       { align: 'center' },
     );
-  } else {
+  } else if (p.d > 0 && p.D > p.d && p.B > 0 && p.category !== 'lubricant') {
     pdf.setDrawColor(130);
     pdf.circle(173, 63, 18);
     pdf.circle(173, 63, 8);
     pdf.setFontSize(7);
-    pdf.text(`d ${p.d} / D ${p.D} / B ${p.B} mm`, 173, 87, { align: 'center' });
+    pdf.text(`d ${p.d} / D ${p.D} / ${productWidthSymbol(p)} ${p.B} mm`, 173, 87, { align: 'center' });
   }
   y = Math.max(y, 98);
   pdf.setFontSize(10);
-  const rows = [
-    ['Bore d / outside D / width B', `${p.d} / ${p.D} / ${p.B} mm`],
-    ['Weight', p.weightKg + ' kg'],
-    ['Dynamic / static rating', `${p.crKn} / ${p.corKn} kN`],
-    ...(p.speedLimitingRpm ? [
-      ['Reference speed', p.speedReferenceRpm ? `${p.speedReferenceRpm} rpm` : 'Not specified'],
-      ['Limiting speed', `${p.speedLimitingRpm} rpm`],
-    ] : [['Grease / oil speed', `${p.speedGreaseRpm} / ${p.speedOilRpm} rpm`]]),
-    ['Cage', p.cageMaterialEn],
-    ['Sealing', p.sealingEn],
-    ['Clearance options', p.clearanceOptions.join(', ')],
-  ];
+  const plain = (value: string) => value.replaceAll('C₀', 'C0').replace(/[–—]/g, '-').replaceAll('’', "'");
+  const rows = productSpecifications(p, false).map(row => [
+    plain(row.label), row.value === '—' ? 'Not specified' : plain(row.value),
+  ]);
   for (const [k, v] of rows) {
     const lines = pdf.splitTextToSize(v, 87);
     const height = Math.max(12, lines.length * 5 + 5);
@@ -113,32 +106,46 @@ export function buildDatasheet(
   const paragraph = (text: string) => {
     pdf.setFontSize(9);
     const lines = pdf.splitTextToSize(text, 178);
-    if (y + lines.length * 4.5 > 252) {
-      pdf.addPage();
-      header();
-      y = 50;
+    for (const line of lines) {
+      if (y > 249) {
+        pdf.addPage();
+        header();
+        pdf.setFontSize(9);
+        y = 50;
+      }
+      pdf.text(line, 16, y);
+      y += 4.5;
     }
-    pdf.text(lines, 16, y);
-    y += lines.length * 4.5 + 7;
+    y += 7;
   };
   y += 7;
-  paragraph('POLAD CHARKHESH ARIAN TAK TECHNICAL SUMMARY - not a manufacturer-issued datasheet.');
-  paragraph('TECHNICAL SOURCES (INHERITED RECORDS)');
-  for (const s of p.technicalSources || [])
-    paragraph(
+  paragraph('Company technical summary. Manufacturer references appear below. Confirm the exact designation and application before selection.');
+  paragraph(plain(p.descriptionEn));
+  paragraph('RECORDED TECHNICAL SOURCES');
+  for (const s of p.technicalSources || []) {
+    paragraph(plain(
       s.manufacturer +
         ' | ' +
         (s.catalogCode || '') +
         ' | ' +
-        s.reference +
+        plain(s.reference) +
         ' | Source date: ' +
         (s.verifiedAt || 'Unverified'),
-    );
+    ));
+    if (s.url?.startsWith('https://')) {
+      if (y > 249) { pdf.addPage(); header(); y = 50; }
+      pdf.setTextColor(35, 75, 130);
+      pdf.textWithLink('Open recorded source', 16, y - 3, { url: s.url });
+      pdf.setTextColor(21, 36, 67);
+      y += 5;
+    }
+  }
   paragraph(
     'Specifications are imported from the reference catalog. Source verification dates are inherited and have not been independently reverified in this build. Confirm manufacturer, suffix, load, lubricant, speed, fit and application suitability before selection. No availability or performance guarantee is implied.',
   );
-  paragraph('OFFICIAL MANUFACTURER REFERENCES (family catalogs; verify exact suffix)');
-  for(const r of manufacturerResources.filter(r=>p.brands.some(b=>b.toLowerCase().includes(r.brand.toLowerCase())))){
+  const familyReferences = manufacturerResources.filter(r => p.brands.some(b => b.toLowerCase().includes(r.brand.toLowerCase())));
+  if (familyReferences.length) paragraph('OFFICIAL MANUFACTURER REFERENCES (family catalogs; verify exact suffix)');
+  for(const r of familyReferences){
     if(y+8>252){pdf.addPage();header();y=50;}
     pdf.setFontSize(9);pdf.setTextColor(35,75,130);pdf.textWithLink(r.brand+' - Official reference',16,y,{url:r.url});y+=7;
   }

@@ -1,0 +1,967 @@
+{
+  "date": "2026-11-29",
+  "documents": [
+    {
+      "code": "6204-2RSH / 2RS1",
+      "slug": "6204-2rs",
+      "url": "https://assets.rs-online.com/image/upload/v1677153044/Datasheets/fcb0e9b3b0247d35470fbf6e8e4a6e02.pdf",
+      "bytes": 850861,
+      "pages": 4,
+      "sha256": "db12342f1bbf48e4ccdae96be3ed037350e0c1a927161c8d990637001744cf7e",
+      "brand": "SKF",
+      "exactVariantOnly": "6204-2RSH"
+    },
+    {
+      "code": "6206-2RS1 C3",
+      "slug": "6206-c3",
+      "url": "https://medias.descours-cabaud.com/d180001/medias/docus/74/6206-2RS1-C3-FIPR-SKF.pdf",
+      "bytes": 376851,
+      "pages": 3,
+      "sha256": "9499a65d8047289d9b1c349ab8659a368489ddb106ca2fcf75a8701c5e5fc03d",
+      "brand": "SKF",
+      "exactVariantOnly": "6206-2RS1/C3"
+    },
+    {
+      "code": "21307EAKW33C3",
+      "slug": "ntn-21307eakw33c3",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/21307EAKW33C3-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 222962,
+      "pages": 4,
+      "sha256": "5c54845d4288f839d41a7b2cadd291d2b12dbfa422d913c30b73ee824c8c2a68",
+      "brand": "NTN"
+    },
+    {
+      "code": "21309EAKW33",
+      "slug": "ntn-21309eakw33",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/21309EAKW33-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 222965,
+      "pages": 4,
+      "sha256": "605c1311f761c867a88bfcb7bfc9402c8f562f51defae5821311abd4f457e13f",
+      "brand": "NTN"
+    },
+    {
+      "code": "21319D1",
+      "slug": "ntn-21319d1",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/21319D1-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 197404,
+      "pages": 3,
+      "sha256": "d37cece693bdccb2c30ebdfa2a742793ef33017f96ded4f9530b5f8787ca7c15",
+      "brand": "NTN"
+    },
+    {
+      "code": "22206EA",
+      "slug": "ntn-22206ea",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22206EA-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 216404,
+      "pages": 4,
+      "sha256": "5af5a989662375bc01e36f89201f30b7719c1f4d573856f01dd4b45fb8197b54",
+      "brand": "NTN"
+    },
+    {
+      "code": "30214U",
+      "slug": "ntn-30214u",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/30214U-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196759,
+      "pages": 4,
+      "sha256": "4ed1e4a6d2d04284f92cfbf837f7de669d0acf19cbae0ae84c7d37601424e1dc",
+      "brand": "NTN"
+    },
+    {
+      "code": "30216U",
+      "slug": "ntn-30216u",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/30216U-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 197965,
+      "pages": 4,
+      "sha256": "ad644a42c3004830657f4294b4692d685fa6fc3524d1c3ef753e026a9d38dc5d",
+      "brand": "NTN"
+    },
+    {
+      "code": "30217U",
+      "slug": "ntn-30217u",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/30217U-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196759,
+      "pages": 4,
+      "sha256": "5f963df87aa4f72ecbfd4febeea737d92f355b1b28715ea55ef7b3a5a9714bea",
+      "brand": "NTN"
+    },
+    {
+      "code": "30218U",
+      "slug": "ntn-30218u",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/30218U-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 202336,
+      "pages": 5,
+      "sha256": "c58be0ee856b03fccebcce26e502ddb06ca26088b5cf5cd6f809aeba6c6f2df9",
+      "brand": "NTN"
+    },
+    {
+      "code": "30219U",
+      "slug": "ntn-30219u",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/30219U-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196761,
+      "pages": 4,
+      "sha256": "720cdd90347ebec1403ee0bacd08d410ddb35a1366e2dbb399b25ec5c87a210e",
+      "brand": "NTN"
+    },
+    {
+      "code": "30220U",
+      "slug": "ntn-30220u",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/30220U-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 202283,
+      "pages": 5,
+      "sha256": "153d77ca7a9f89733cdff310a7903aed223c5690e6debec6d88295bfc7e5c375",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-18790/18720",
+      "slug": "ntn-4t-18790-18720",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-18790_18720-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196732,
+      "pages": 4,
+      "sha256": "1a9345ee60abd508938236d8ad66bb237cb696a1565b12379b5fdf4b970b0060",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-24780/24720",
+      "slug": "ntn-4t-24780-24720",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-24780_24720-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196938,
+      "pages": 4,
+      "sha256": "cfa5851ead3e87af0db54099eaab2875d5735792f13b2e3dd9764e43bdf1547a",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-25580/25520",
+      "slug": "ntn-4t-25580-25520",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-25580_25520-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196674,
+      "pages": 4,
+      "sha256": "c90f0e4d9f752cd80c4d142c3c166361c2a4d974c07776a033731afa425a33c0",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-26882/26822",
+      "slug": "ntn-4t-26882-26822",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-26882_26822-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196838,
+      "pages": 4,
+      "sha256": "a661703c381a2049717a675ac5e6f30297c0d5f7ded498ad5246f68bc4c427d3",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-2789/2720",
+      "slug": "ntn-4t-2789-2720",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-2789_2720-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196744,
+      "pages": 4,
+      "sha256": "9cf01b9c5b7134882a03748c52bf912d0c6aeedaa5162ebdb6bbb9c10bc8b63d",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-28150/28300",
+      "slug": "ntn-4t-28150-28300",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-28150_28300-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196663,
+      "pages": 4,
+      "sha256": "327540101fc8b136b675393625c948dbc24c5e8f06973c32bb2423a2df937cc9",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-28580/28521",
+      "slug": "ntn-4t-28580-28521",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-28580_28521-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 196680,
+      "pages": 4,
+      "sha256": "4cb504aa70255bbcef5ecb064b7dd77a2bd1d5aeae88037b9ccc3f89088c9998",
+      "brand": "NTN"
+    },
+    {
+      "code": "4T-28680/28622",
+      "slug": "ntn-4t-28680-28622",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/4T-28680_28622-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 197022,
+      "pages": 4,
+      "sha256": "abfa9164e4d18c9ad6a2ef53913a5231601b8c047921f64e0c15bd7b8ab08547",
+      "brand": "NTN"
+    },
+    {
+      "code": "51101",
+      "slug": "ntn-51101",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51101-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154438,
+      "pages": 2,
+      "sha256": "00ff795d300fc24f6b8face66420f1ff71625561ebb9079bf5b497dc031d0f6a",
+      "brand": "NTN"
+    },
+    {
+      "code": "51102",
+      "slug": "ntn-51102",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51102-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154438,
+      "pages": 2,
+      "sha256": "a91fe5ec037091da786742742a15ab05464bb6d1b5efa259d3db20ead724e1d1",
+      "brand": "NTN"
+    },
+    {
+      "code": "51103",
+      "slug": "ntn-51103",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51103-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154437,
+      "pages": 2,
+      "sha256": "3984b1560958c6dc1e0224c104d67510f98af6e84891fd0ba52a021310a9f3fd",
+      "brand": "NTN"
+    },
+    {
+      "code": "51104",
+      "slug": "ntn-51104",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51104-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154434,
+      "pages": 2,
+      "sha256": "00bf9beaef1d0bbff546cc12e3aa63e652d599c05a2352834945a7f775f366c3",
+      "brand": "NTN"
+    },
+    {
+      "code": "51105",
+      "slug": "ntn-51105",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51105-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154431,
+      "pages": 2,
+      "sha256": "40ab3857b25b292f32232358b4869a1a3784a2616e1a89cd892dd828fdb8a97d",
+      "brand": "NTN"
+    },
+    {
+      "code": "51107",
+      "slug": "ntn-51107",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51107-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154432,
+      "pages": 2,
+      "sha256": "ce4fe78cc22f2d52eaf56101241e95d17833c02eae0ddd825b44a9f36d198dd0",
+      "brand": "NTN"
+    },
+    {
+      "code": "51109",
+      "slug": "ntn-51109",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51109-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154436,
+      "pages": 2,
+      "sha256": "093eae03b69f885e15faad1ca345b53546ce3d56d2a8d7c9d34c018548fce9bc",
+      "brand": "NTN"
+    },
+    {
+      "code": "51110",
+      "slug": "ntn-51110",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51110-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154434,
+      "pages": 2,
+      "sha256": "ce490a561eb384ce65235e6fa75e29f5c321ea1bb691a740a960afcc09bba7c6",
+      "brand": "NTN"
+    },
+    {
+      "code": "51111",
+      "slug": "ntn-51111",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/51111-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 154431,
+      "pages": 2,
+      "sha256": "f4ab53cfba3cb0e23e2a15f985027972cf483b853108600cc4a2ba13e4fe61cf",
+      "brand": "NTN"
+    },
+    {
+      "code": "6007LLBCM/5K",
+      "slug": "ntn-6007llbcm-5k",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6007LLBCM_5K-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 203802,
+      "pages": 3,
+      "sha256": "513e7a75381ef0997d5c3a3fa40d56ac480954330c1ada932e1a83529a4d2a4f",
+      "brand": "NTN"
+    },
+    {
+      "code": "6013C3",
+      "slug": "ntn-6013c3",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6013C3-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 202513,
+      "pages": 3,
+      "sha256": "699eb3c65599a6f2bb5d4a33661241afd450eb4c149819cd1a797cd6ede939f5",
+      "brand": "NTN"
+    },
+    {
+      "code": "6016ZZCM/5K",
+      "slug": "ntn-6016zzcm-5k",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6016ZZCM_5K-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 203655,
+      "pages": 3,
+      "sha256": "ceaee1e971229a824448e74634d163643fff4a6b29f1818e4553909a5fe72d61",
+      "brand": "NTN"
+    },
+    {
+      "code": "7200",
+      "slug": "ntn-7200",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7200-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192050,
+      "pages": 3,
+      "sha256": "38c8572190e8d90982f17eda72dbbd6b1cd1c17c0b4c63cc9a4ac11b769f0b57",
+      "brand": "NTN"
+    },
+    {
+      "code": "7201",
+      "slug": "ntn-7201",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7201-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192056,
+      "pages": 3,
+      "sha256": "3bb6155bff41270672de74ac00ec4edaf7cb8f341ff8c8065b1dc8df7e9aa401",
+      "brand": "NTN"
+    },
+    {
+      "code": "7202",
+      "slug": "ntn-7202",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7202-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192058,
+      "pages": 3,
+      "sha256": "8f8708f6a051aa086d0e8d3014b161957a97576f5b74698b51038db4bb5629e3",
+      "brand": "NTN"
+    },
+    {
+      "code": "7203",
+      "slug": "ntn-7203",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7203-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192062,
+      "pages": 3,
+      "sha256": "6cb3d69a95a7fddc6dfd97098df1ec78a7d048e547c254051e0cfd4151c01482",
+      "brand": "NTN"
+    },
+    {
+      "code": "7204",
+      "slug": "ntn-7204",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7204-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192054,
+      "pages": 3,
+      "sha256": "6460203d117793cf981c849f820e50da5fb84c75d48415b3c56b832f4f43755a",
+      "brand": "NTN"
+    },
+    {
+      "code": "7205",
+      "slug": "ntn-7205",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7205-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192055,
+      "pages": 3,
+      "sha256": "6b9dcb86b9465b0b89890da02811ee1e5e18679b45ddd8ad24c0079e898a6b95",
+      "brand": "NTN"
+    },
+    {
+      "code": "7206",
+      "slug": "ntn-7206",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7206-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192053,
+      "pages": 3,
+      "sha256": "15ad84423423f2e802d1b9196a0115b748e47f677df4f8b8e7cea25d084d2635",
+      "brand": "NTN"
+    },
+    {
+      "code": "7207",
+      "slug": "ntn-7207",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/7207-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 192051,
+      "pages": 3,
+      "sha256": "90294c5fef03ff6645909a67ab8c05b2073bffd5dea10e82ad05a724547afe9e",
+      "brand": "NTN"
+    },
+    {
+      "code": "N1018",
+      "slug": "ntn-n1018",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/N1018-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147577,
+      "pages": 3,
+      "sha256": "badb6d66168dfffb1ce8281ad79d7308a7f707bd6a4708f9885036e947afd739",
+      "brand": "NTN"
+    },
+    {
+      "code": "N204EAT2X",
+      "slug": "ntn-n204eat2x",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/N204EAT2X-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 156286,
+      "pages": 4,
+      "sha256": "54592998c8f0073c6ff739ba5b16b1258f922a4491db1c68a7e079625d2c4d00",
+      "brand": "NTN"
+    },
+    {
+      "code": "N205EAT2X",
+      "slug": "ntn-n205eat2x",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/N205EAT2X-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 156282,
+      "pages": 4,
+      "sha256": "12cafc28816f824977ff8ecce13a2ffb09960a3f1f251fd3b06b7c359feeeb5f",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4902R",
+      "slug": "ntn-na4902r",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4902R-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 90495,
+      "pages": 2,
+      "sha256": "f6110d9aa1a3d6a80bfa0ce247cfaf86ff8d85ed66343eb8640939f61c3b42b9",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4903LL/3AS",
+      "slug": "ntn-na4903ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4903LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107307,
+      "pages": 2,
+      "sha256": "1d38bbfaa01955794fc1e246a55b40708278ef2b0c538dfd8a12aedaceba6390",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4904LL/3AS",
+      "slug": "ntn-na4904ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4904LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107302,
+      "pages": 2,
+      "sha256": "b10f2a5203ddc74d665beff3b1530833277d5547562f1a43e9c932133590aafa",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4905LL/3AS",
+      "slug": "ntn-na4905ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4905LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107305,
+      "pages": 2,
+      "sha256": "11193841c663a45fd37a1b024f323286a7f00f5e43c14851d1c9b2ca72a613a9",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4906LL/3AS",
+      "slug": "ntn-na4906ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4906LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107306,
+      "pages": 2,
+      "sha256": "f2f49cd4dc99cafb923b7b78aa42b87ee6dcc6280e8e9310a45a37d9ba0c6493",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4907LL/3AS",
+      "slug": "ntn-na4907ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4907LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107303,
+      "pages": 2,
+      "sha256": "57f932459a207a788ecd4dce7a80161e843b5cb7eebbedfa8e16e7f9c341d216",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4908LL/3AS",
+      "slug": "ntn-na4908ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4908LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107310,
+      "pages": 2,
+      "sha256": "92fe27683546878b44bf6ce825b4bcb9616fc58e01e33df83382a6bcca16f85a",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4909LL/3AS",
+      "slug": "ntn-na4909ll-3as",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4909LL_3AS-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 107303,
+      "pages": 2,
+      "sha256": "477c8f07788eac42ef5ee4fc5fa6f04fd0fd7dc9f5ef0e2d0f4032d15744de43",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4911R",
+      "slug": "ntn-na4911r",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4911R-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 90491,
+      "pages": 2,
+      "sha256": "84b0c002ed6fb7f853dcaa820cc7584c9d33b32a7857652be6dc09c9f14f43f9",
+      "brand": "NTN"
+    },
+    {
+      "code": "NA4912R",
+      "slug": "ntn-na4912r",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NA4912R-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 90493,
+      "pages": 2,
+      "sha256": "3f8d3fd067edf4e557bddc66d39e2d2fbabcfb800be05dc8a117a558976542a6",
+      "brand": "NTN"
+    },
+    {
+      "code": "NJ208",
+      "slug": "ntn-nj208",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NJ208-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 148736,
+      "pages": 3,
+      "sha256": "aba04723b390cb219a938e47234274be0d7c578921193da280144817b764aa5d",
+      "brand": "NTN"
+    },
+    {
+      "code": "NJ209",
+      "slug": "ntn-nj209",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NJ209-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 148726,
+      "pages": 3,
+      "sha256": "c2e263b48c076c234fdad7ddadd618291565084223d4b2934b232463305dfccb",
+      "brand": "NTN"
+    },
+    {
+      "code": "NJ210",
+      "slug": "ntn-nj210",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NJ210-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 148735,
+      "pages": 3,
+      "sha256": "a471618e725c4f7d54120dde5875079a1f30a4771216d16481ec9cb61cb2208f",
+      "brand": "NTN"
+    },
+    {
+      "code": "NJ211",
+      "slug": "ntn-nj211",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NJ211-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 148741,
+      "pages": 3,
+      "sha256": "a45d9cb8fe046691cfe119d7a2425707c2905eada6ee203b88f4230cf9186eb0",
+      "brand": "NTN"
+    },
+    {
+      "code": "NJ213",
+      "slug": "ntn-nj213",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NJ213-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 148743,
+      "pages": 3,
+      "sha256": "3cd81b349e434f0856c7eac2a588eb0423534941c0034cc9e1149c3f3ac4314b",
+      "brand": "NTN"
+    },
+    {
+      "code": "NJ214",
+      "slug": "ntn-nj214",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NJ214-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 148743,
+      "pages": 3,
+      "sha256": "06c747a4aa5a6a14028eb1683ab45e59dcecfc73c04db5b1a9a7e09217538d7a",
+      "brand": "NTN"
+    },
+    {
+      "code": "NU209",
+      "slug": "ntn-nu209",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NU209-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147170,
+      "pages": 3,
+      "sha256": "65253f13489c66ea7b9320a82c57a34cc77f125217b1e9a4509dd0cec431d6a6",
+      "brand": "NTN"
+    },
+    {
+      "code": "NU210",
+      "slug": "ntn-nu210",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NU210-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147171,
+      "pages": 3,
+      "sha256": "5e1abfdd35966c2285a03b74c7e77a0da61358b52de9fa6e4f79a50161711d7c",
+      "brand": "NTN"
+    },
+    {
+      "code": "NU211",
+      "slug": "ntn-nu211",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NU211-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147188,
+      "pages": 3,
+      "sha256": "ea5bcaac221042e60a02514fe1886825ee4cc6300423b6b311c52cababeebcac",
+      "brand": "NTN"
+    },
+    {
+      "code": "NU212",
+      "slug": "ntn-nu212",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NU212-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147177,
+      "pages": 3,
+      "sha256": "1d91e758570c4bcd6ec077b998cf08ffa51ef25188b790e1dae424917161f386",
+      "brand": "NTN"
+    },
+    {
+      "code": "NU213",
+      "slug": "ntn-nu213",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NU213-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147184,
+      "pages": 3,
+      "sha256": "eb6e2862ab6351ff2106d1d050c6d0f2877cca6012f7caed18edb60de852845b",
+      "brand": "NTN"
+    },
+    {
+      "code": "NU214",
+      "slug": "ntn-nu214",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/NU214-NTN/datasheet?lang=en&curr=EUR",
+      "bytes": 147179,
+      "pages": 3,
+      "sha256": "aa82702868c4811a531c1e3cdc2cd85a6d0946550b7d17ce616e1294117ec445",
+      "brand": "NTN"
+    },
+    {
+      "code": "6002-2RSH",
+      "slug": "skf-6002-2rsh",
+      "url": "https://medias.descours-cabaud.com/d180001/medias/docus/105/6002-2RSH-FIPR-SKF.pdf",
+      "bytes": 619260,
+      "pages": 7,
+      "sha256": "cfbe19ed072a768dd71c5549c19afc3c53b4858a25b1e5555f6b2e217816d2d8",
+      "brand": "SKF"
+    },
+    {
+      "code": "SKF LGMT 2 / 1kg",
+      "slug": "skf-lgmt-2",
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d19680063637/pdf_preview_medium/12018_EN_LGMT_2_Product_data_sheet_2025_pdf_preview_medium.pdf",
+      "bytes": 124409,
+      "pages": 2,
+      "sha256": "47be9add1832b40caa5c61793626cf0929e53d4567ecb3efec931e3ae1497186",
+      "brand": "SKF"
+    },
+    {
+      "code": "22208EAW33ZZ",
+      "slug": "snr-22208eaw33zz",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22208EAW33ZZ-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 320147,
+      "pages": 4,
+      "sha256": "209f0ea9d156ac3228904fb3ebf6d72e55a1c860d7262b845a60382c3d9ac197",
+      "brand": "SNR"
+    },
+    {
+      "code": "22209EAW33ZZ",
+      "slug": "snr-22209eaw33zz",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22209EAW33ZZ-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 320142,
+      "pages": 4,
+      "sha256": "2a5995005fc948ad5ba1e7397ff6f4236e78f22826731b9f0263f067272e0b3a",
+      "brand": "SNR"
+    },
+    {
+      "code": "22210EAW33ZZ",
+      "slug": "snr-22210eaw33zz",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22210EAW33ZZ-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 320143,
+      "pages": 4,
+      "sha256": "c6dc07261b4da8b5289d5863c90c3ab3abd1153c02ea88f4ea83d41a4ddd5bd5",
+      "brand": "SNR"
+    },
+    {
+      "code": "22211EAW33ZZ",
+      "slug": "snr-22211eaw33zz",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22211EAW33ZZ-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 320158,
+      "pages": 4,
+      "sha256": "a45fdc87924d4a8ac10af8b29c210c19c4fe81d34a58200e10fa5fdf37a8cfb3",
+      "brand": "SNR"
+    },
+    {
+      "code": "22213EAKW33ZZ",
+      "slug": "snr-22213eakw33zz",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22213EAKW33ZZ-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 316189,
+      "pages": 4,
+      "sha256": "940402d223088134a4f670be3e9389fe352ca9ef9e79e72dd1fabe6a3ebd28ce",
+      "brand": "SNR"
+    },
+    {
+      "code": "22215EAW33ZZ",
+      "slug": "snr-22215eaw33zz",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/22215EAW33ZZ-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 320163,
+      "pages": 4,
+      "sha256": "40f9f062a5ed2083e277a92d5368b1283aaf872b3923a9b134067b3b2650e070",
+      "brand": "SNR"
+    },
+    {
+      "code": "3200A",
+      "slug": "snr-3200a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3200A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273275,
+      "pages": 3,
+      "sha256": "08e8dbe699d3927ec526e7f89fe54c73a13ec086cd169965c55fedff5bde850b",
+      "brand": "SNR"
+    },
+    {
+      "code": "3201A",
+      "slug": "snr-3201a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3201A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273281,
+      "pages": 3,
+      "sha256": "7b5b09c214dabf7c5e37fef73805370dfcd3f68117c842521b3bdc358a5198e9",
+      "brand": "SNR"
+    },
+    {
+      "code": "3202A",
+      "slug": "snr-3202a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3202A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273287,
+      "pages": 3,
+      "sha256": "cc78318dbda633a9c985b310561c61a2c9d5504e18761255cb4de86a016021df",
+      "brand": "SNR"
+    },
+    {
+      "code": "3203A",
+      "slug": "snr-3203a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3203A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273286,
+      "pages": 3,
+      "sha256": "6f8a7c4660ad11a0eb7550fe5bf199dabf883770ba12090462d77d8f43352df9",
+      "brand": "SNR"
+    },
+    {
+      "code": "3204A",
+      "slug": "snr-3204a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3204A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273268,
+      "pages": 3,
+      "sha256": "53ecd13f7e33d4ff56726eeb392252cadfaf3bffa3f7a1aba63dfc2d41077cdd",
+      "brand": "SNR"
+    },
+    {
+      "code": "3205A",
+      "slug": "snr-3205a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3205A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 286481,
+      "pages": 3,
+      "sha256": "67e7287421da23983aa940091d865525de5ed552c38bf2acb2c84f5100c44f92",
+      "brand": "SNR"
+    },
+    {
+      "code": "3207A",
+      "slug": "snr-3207a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3207A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 286485,
+      "pages": 3,
+      "sha256": "ad8872d822374c0a80569214878f15d103bd58943c72f21b12a7764f7e768d44",
+      "brand": "SNR"
+    },
+    {
+      "code": "3208A",
+      "slug": "snr-3208a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3208A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 286490,
+      "pages": 3,
+      "sha256": "ab34cda0ba6b42d334d255c3f11dfb562a8b59b0c4f57e3dfe7c212e4b6a4162",
+      "brand": "SNR"
+    },
+    {
+      "code": "3209A",
+      "slug": "snr-3209a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3209A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273274,
+      "pages": 3,
+      "sha256": "b174ad4d9cf603576371ffe95d6f7fb67e1be110fe21f76828c3f7d9b6865311",
+      "brand": "SNR"
+    },
+    {
+      "code": "3210A",
+      "slug": "snr-3210a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3210A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 273272,
+      "pages": 3,
+      "sha256": "0b32b7be8d41e06e2e2b4e1e00cf078a26f890290c60c379854e425b8f5ee166",
+      "brand": "SNR"
+    },
+    {
+      "code": "3304A",
+      "slug": "snr-3304a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3304A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 286486,
+      "pages": 3,
+      "sha256": "f94c6493952535c1108e48ed1327a6b471f428195d6bc8a5007442f90abcca37",
+      "brand": "SNR"
+    },
+    {
+      "code": "3305A",
+      "slug": "snr-3305a",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/3305A-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 286481,
+      "pages": 3,
+      "sha256": "d0836a3a38373ca73c4caf6045bcc578350dfbafbabb655be4d10efac55180ce",
+      "brand": "SNR"
+    },
+    {
+      "code": "6000",
+      "slug": "snr-6000",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6000-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302503,
+      "pages": 3,
+      "sha256": "ecdcb6f6252036356d34cd0e721b9aab3a344a04642542f7c4430aca933762e5",
+      "brand": "SNR"
+    },
+    {
+      "code": "6001",
+      "slug": "snr-6001",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6001-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302448,
+      "pages": 3,
+      "sha256": "c7c07f196ed36bf1081169f9aadada6028fd17dc9264d0f017a0bd4325c61f8f",
+      "brand": "SNR"
+    },
+    {
+      "code": "6009",
+      "slug": "snr-6009",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6009-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302429,
+      "pages": 3,
+      "sha256": "90dc9c5d15dda313b26d074c1586170cc5501bc285f6d16ab42264f875b7cd75",
+      "brand": "SNR"
+    },
+    {
+      "code": "6010",
+      "slug": "snr-6010",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6010-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302428,
+      "pages": 3,
+      "sha256": "2c4d425daca62c671fb75b4a9e407420db03c7933be916673f5cac8a7d157aa2",
+      "brand": "SNR"
+    },
+    {
+      "code": "6011",
+      "slug": "snr-6011",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6011-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302432,
+      "pages": 3,
+      "sha256": "6f5220f9099d11470b408b8230199196f1c1d70e73abc03d4840c4a66d97c343",
+      "brand": "SNR"
+    },
+    {
+      "code": "6012E",
+      "slug": "snr-6012e",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6012E-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 249768,
+      "pages": 3,
+      "sha256": "45665b7507f32f6737e8a8411e26effeebe994cde8e0a4dd3fb5fea046de3062",
+      "brand": "SNR"
+    },
+    {
+      "code": "6014",
+      "slug": "snr-6014",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6014-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302444,
+      "pages": 3,
+      "sha256": "6d6bf36d40ed9d571c26fcaf25808d6fbac4fbdae079b0ed9e14da737265ed1d",
+      "brand": "SNR"
+    },
+    {
+      "code": "6015",
+      "slug": "snr-6015",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6015-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302437,
+      "pages": 3,
+      "sha256": "1661b0c7ce62274eba8f11fa89fed7489cd4b2a7aed230d017b3520ee40f66a6",
+      "brand": "SNR"
+    },
+    {
+      "code": "6017",
+      "slug": "snr-6017",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6017-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302440,
+      "pages": 3,
+      "sha256": "fe0a221f20cfd810227524e0af3d9e3e81227cbfe458899a715a819ab23ed5af",
+      "brand": "SNR"
+    },
+    {
+      "code": "6200",
+      "slug": "snr-6200",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6200-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302501,
+      "pages": 3,
+      "sha256": "3d8916b4f92cc2c5e105c5e052dc71e61bd66002bb81f971cbe01609c50eafe7",
+      "brand": "SNR"
+    },
+    {
+      "code": "6201",
+      "slug": "snr-6201",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6201-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302494,
+      "pages": 3,
+      "sha256": "91cc19b55257855fcd7fa31088ed0580bdd73380d33d8a4b627b66c70cd0ed90",
+      "brand": "SNR"
+    },
+    {
+      "code": "6208",
+      "slug": "snr-6208",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6208-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302423,
+      "pages": 3,
+      "sha256": "d0d5f6dd8ce68a32e7bfdb4fc74c5908014434021affb1a824e18af36c3f074d",
+      "brand": "SNR"
+    },
+    {
+      "code": "6209",
+      "slug": "snr-6209",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6209-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302431,
+      "pages": 3,
+      "sha256": "0da0bd1fb6f86de57f6cb7886f8dcf166fc590365199d0398ad452c16c9aabc1",
+      "brand": "SNR"
+    },
+    {
+      "code": "6211",
+      "slug": "snr-6211",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6211-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302438,
+      "pages": 3,
+      "sha256": "dd3330d30701a7dd842b22e24872ea4e2ded9ff7887083a394162f005d146890",
+      "brand": "SNR"
+    },
+    {
+      "code": "6212",
+      "slug": "snr-6212",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6212-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302444,
+      "pages": 3,
+      "sha256": "7026f23f272e5f038f6a72f8fdfe718a11b5c8e5f9810701b7af4ea325979154",
+      "brand": "SNR"
+    },
+    {
+      "code": "6213",
+      "slug": "snr-6213",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6213-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302442,
+      "pages": 3,
+      "sha256": "c5cbc37df36a18d56287a4a220f61be56fc2b01f2d7b02c65aa36dfae16c4c0b",
+      "brand": "SNR"
+    },
+    {
+      "code": "6300",
+      "slug": "snr-6300",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6300-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302494,
+      "pages": 3,
+      "sha256": "a34321145f3f0077289bea7abf671e8366cbb6585dd9c915ab33282f41103baa",
+      "brand": "SNR"
+    },
+    {
+      "code": "6301",
+      "slug": "snr-6301",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6301-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302489,
+      "pages": 3,
+      "sha256": "6a8d25f9258fc194b3a0a9e4cf6180602bbbce50842d936b1f7803fbefccd0ad",
+      "brand": "SNR"
+    },
+    {
+      "code": "6307",
+      "slug": "snr-6307",
+      "url": "https://eshop-api.ntn-snr.com/occ/v2/ntn/products/6307-SNR/datasheet?lang=en&curr=EUR",
+      "bytes": 302439,
+      "pages": 3,
+      "sha256": "dcd210543a703d21916c79f852c9f8c143049be246614f6ab6423a12bc069674",
+      "brand": "SNR"
+    }
+  ],
+  "liveVerification": {
+    "domains": [
+      {
+        "domain": "poladcharkhesh.ir",
+        "products": 210,
+        "pdfAttached": 104,
+        "pdfMissing": 106,
+        "imageMissing": 109,
+        "samples": 6
+      },
+      {
+        "domain": "poladcharkhesh.com",
+        "products": 210,
+        "pdfAttached": 104,
+        "pdfMissing": 106,
+        "imageMissing": 109,
+        "samples": 6
+      }
+    ],
+    "updates": 104,
+    "unmodifiedRecords": 106,
+    "matched": true,
+    "addedImages": 0
+  }
+}
