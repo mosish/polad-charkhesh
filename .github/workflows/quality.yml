@@ -46,10 +46,8 @@ jobs:
         run: |
           docker run --rm \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace,readonly" \
-            --mount "type=bind,source=/etc/ssl/certs/ca-certificates.crt,target=/etc/ssl/certs/ca-certificates.crt,readonly" \
             -e POLAD_INSTALLER_TEST=1 ubuntu:24.04 bash -ec '
-              sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources
-              apt-get update -qq -o APT::Update::Error-Mode=any -o Acquire::https::Timeout=15 -o Acquire::Retries=2
+              apt-get update -qq
               apt-get install -y -qq nginx openssl shellcheck >/dev/null
               shellcheck /workspace/deploy/install-ubuntu.sh /workspace/deploy/test-installer.sh /workspace/deploy/encrypted-backup.sh
               bash /workspace/deploy/test-installer.sh
