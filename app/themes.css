@@ -105,6 +105,54 @@ html[data-theme='light'] body.liquid-glass :is(.comparison-dock,.not-found-card,
 html[data-theme='light'] body.liquid-glass .theme-toggle { background:#528ac1; border-color:#83a8ce; }
 html[data-theme='light'] body.liquid-glass .contact-details :is(a,span,b) { color:var(--glass-text); }
 html[data-theme='light'] body.liquid-glass .contact-details small { color:var(--glass-muted); }
+
+/* Inset controls on product details and in the bearing explorer. */
+html[data-theme='light'] body.liquid-glass :is(.product-panel-view-switch,.product-panel-section-switch) {
+  background:#e6eef6;
+  border-color:#a5bad0;
+  box-shadow:inset 0 1px 3px #294e7317;
+}
+html[data-theme='light'] body.liquid-glass :is(.product-panel-view-switch,.product-panel-section-switch) button {
+  color:#304f6d;
+  border:1px solid transparent;
+}
+html[data-theme='light'] body.liquid-glass :is(.product-panel-view-switch,.product-panel-section-switch) button:hover:not(:disabled):not([aria-pressed='true']) {
+  background:#d6e6f4;
+}
+html[data-theme='light'] body.liquid-glass :is(.product-panel-view-switch,.product-panel-section-switch) button[aria-pressed='true'] {
+  color:#153554;
+  background:linear-gradient(145deg,#f8fcff,#d6e8f8);
+  border-color:#6d8bab;
+  font-weight:700;
+  box-shadow:inset 0 1px 0 #fff,0 1px 3px #294e7333;
+}
+html[data-theme='light'] body.liquid-glass .product-panel-section-switch button small {
+  color:inherit;
+  opacity:1;
+}
+html[data-theme='light'] body.liquid-glass .product-panel-view-switch button:disabled {
+  color:#5b6f83;
+  opacity:1;
+}
+html[data-theme='light'] body.liquid-glass :is(.speed-reference button,.motion-controls .motion-toggle) {
+  color:#fff;
+  background:#235c98;
+  border-color:#174a81;
+}
+html[data-theme='light'] body.liquid-glass :is(.speed-reference button,.motion-controls .motion-toggle):hover:not(:disabled) {
+  background:#184576;
+}
+html[data-theme='light'] body.liquid-glass :is(.speed-reference button,.motion-controls .motion-toggle):disabled {
+  color:#53677c;
+  background:#e6eef6;
+  border-color:#a5bad0;
+  opacity:1;
+  cursor:not-allowed;
+}
+html[data-theme='light'] body.liquid-glass :is(.product-panel-view-switch,.product-panel-section-switch,.speed-reference,.motion-controls) button:focus-visible {
+  outline:2px solid #225c9f;
+  outline-offset:1px;
+}
 html[data-theme='light'] body.liquid-glass .contact-details svg { color:var(--blue); }
 @media(max-width:760px) {
   .theme-toggle { order:2; margin-inline-end:auto; }
