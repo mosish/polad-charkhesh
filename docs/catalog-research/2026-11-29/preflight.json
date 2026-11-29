@@ -1,0 +1,15 @@
+{
+  "preparedAt": "2026-11-29T07:47:53.026996+00:00",
+  "products": 100,
+  "baselinePublicCount": 110,
+  "newBaseCodes": 100,
+  "updatesAllowed": 0,
+  "officialModelPagesChecked": 100,
+  "numericFieldComparisons": 1224,
+  "unknownCage": 28,
+  "unknownSealing": 60,
+  "clearanceNotSpecified": 23,
+  "mediaPolicy": "No OEM photo downloaded/uploaded; exact model source links provided. Existing labeled site family references and schematics remain available.",
+  "schemaNotes": "Unspecified required grease/oil fields use the existing 0 sentinel; description says not specified. Inventory flag omitted: importer default false does not assert availability. B stores the source third dimension; T/C and inner-ring B explicitly described. No engineering approval profile or calculation factors added.",
+  "productsSha256": "2daaf0349b90eefa39ff4c5ccb712317e76dab1643d985152e1e012ca4b0fdc4"
+}
