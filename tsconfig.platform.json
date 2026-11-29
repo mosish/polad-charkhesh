@@ -34,6 +34,7 @@
     "scripts/build-catalog-review.ts",
     "scripts/build-catalog-media.ts",
     "scripts/audit-engineering-foundation.ts",
+    "scripts/validate-catalog-research.ts",
     "app/layout.tsx"
   ],
   "exclude": [

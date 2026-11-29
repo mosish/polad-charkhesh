@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "status": "prepared_upload_blocked",
+  "published": false,
+  "productsPrepared": 100,
+  "publicProductsBefore": 110,
+  "archivedProductsObserved": 0,
+  "numericComparisons": 1224,
+  "officialModelPagesChecked": 100,
+  "localImporterCreates": 100,
+  "serverPreviewPerformed": false,
+  "serverRevisionReceived": false,
+  "importCommitted": false,
+  "existingRecordsModified": 0,
+  "newEngineeringApprovals": 0,
+  "officialImagesUploaded": 0,
+  "manufacturerPdfsAttached": 0,
+  "privateBackupDownloaded": false,
+  "newVpsBackupVerified": false,
+  "applicationDeployed": false,
+  "blocker": "Chrome extension requires Allow access to file URLs before its file chooser can select the prepared local JSON.",
+  "remaining": [
+    "Select the prepared file in the existing authorized admin session",
+    "Require live preview: 100 creates, 0 updates",
+    "Commit through the official UI using its preview revision and transaction",
+    "Verify audit receipt and 210 public records on both domains",
+    "Verify unchanged hashes for all 110 original public records",
+    "Verify bilingual sample pages, dimensions, loads, speed methods and independent calculator gate"
+  ]
+}
