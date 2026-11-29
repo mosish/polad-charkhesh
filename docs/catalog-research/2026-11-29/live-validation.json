@@ -1,0 +1,1958 @@
+{
+  "checkedAt": "2026-11-29T07:55:04.175221+00:00",
+  "apiChecks": [
+    {
+      "host": "poladcharkhesh.ir",
+      "url": "https://poladcharkhesh.ir/api/products",
+      "status": 200,
+      "count": 210,
+      "originalRecordsUnchanged": 110,
+      "createdRecords": 100,
+      "submittedFieldComparisons": 3298,
+      "submittedFieldsMatch": true,
+      "publicCatalogSha256": "1d855741462750fd40c97162b23cfb496b6da6b26e6b92defaef10fc78f06087",
+      "newProductIds": [
+        "9c4e0943-48ab-459f-b551-3b905d921361",
+        "f8247692-e58c-44a1-88d2-dbcf9bfbd545",
+        "206dd70d-53c3-454f-b70d-e82ad18a9b42",
+        "ec6df734-9dbd-44ae-a452-39752a8a9dc3",
+        "d9f40cc2-9d13-41a3-839a-aca479125a26",
+        "848845c7-fb62-43e7-aa32-4ef057c4ceb3",
+        "e8bfb642-d3c3-4548-a004-018898410ead",
+        "a2d068aa-709a-4623-b2fd-c95fe524eddf",
+        "8da10914-e809-4c91-968a-3f75fee5f722",
+        "cda0dedd-d223-43f2-bd65-d68db16cd0d4",
+        "01e210a3-8fdc-4643-af98-ba976a2d903a",
+        "2d8ae9a1-88da-4086-9f09-56dbe496d48f",
+        "72e86ee7-43c0-483f-949c-3ebbca2a36d0",
+        "02cc426e-c0ea-4b21-abd9-a56987a43930",
+        "1aad2467-6aec-42e1-b2fa-44409692c891",
+        "23481ba0-df26-4678-bf89-4adea88b7010",
+        "72570701-605c-49f9-adf5-ab5973cd44c1",
+        "c8a0236d-e96b-423c-b83c-61eccc6c3add",
+        "0fac04ee-cc2b-4630-8e02-f52f467bf95f",
+        "5d791e90-ca21-4e55-91d9-20f65ad788ba",
+        "6dc0ab05-e436-4f0b-81ae-7224ad115570",
+        "a6accbc1-7b8f-46e9-b25e-0a68480cea74",
+        "92118f79-40eb-4cdf-a005-2d9f6c26f27f",
+        "103d7908-7d9b-46b3-a515-5184a66d6a0a",
+        "c14eb07d-f9c0-4660-8007-d8b0d73bd195",
+        "23adcb0d-56c4-45bc-a7d3-f813544a060c",
+        "0d583226-2d99-4dc6-a03f-f95621d2969a",
+        "ce0d8dfd-0935-4662-822b-e155b6224ee6",
+        "7c1f766d-c4d0-41be-b940-30b1dd39d4ec",
+        "ca52bcbc-f723-4f40-9f50-9ba44a2a285f",
+        "79789280-d1d0-4e10-9dde-9070be8949c0",
+        "ddeb5a88-4819-493a-b43d-9bf78337617a",
+        "ca2ae4f1-6f58-4e5d-97b2-2e38ac71e495",
+        "ffe20436-de9f-49e4-b994-a6faec966a44",
+        "272ac09a-80ff-4a07-9074-57f5d6631d2a",
+        "0d349ea5-fbb8-49fc-8abd-88935c256391",
+        "f91cc153-5713-48ce-b0af-02c1f1a80d5c",
+        "9a5b40fa-6f00-4198-9766-9c7b24fa777f",
+        "d29564dc-e229-43ae-9963-ba0cb5926aae",
+        "4604cfbf-5a50-4a82-bc71-76ae1a61a450",
+        "e38f0027-f517-4dd3-9ad3-2feaa5c49044",
+        "ebcd5d60-2e0a-4ee0-9ce7-74f5c3c14e4b",
+        "571a5045-663a-4b4f-9645-57fc2a522031",
+        "52e666bd-24bc-4acb-8478-401e1d5adcf0",
+        "42438fd6-27f5-45b1-97c5-8d55492237cb",
+        "3ed0aaba-6851-4bef-9c40-b8cae099b870",
+        "ed2da9fd-d120-442f-8795-77516c523928",
+        "a71f2694-6756-48ab-a888-158877b35a14",
+        "d50b7681-97c6-4235-8108-4ad710192738",
+        "edbf2187-d1c6-43b4-9e63-8aec1ac331d3",
+        "4be37797-7854-40bd-bfb0-da8bf4b06910",
+        "2bdd24cf-2d62-4923-bef9-520fb9b57afa",
+        "9b336393-a791-407b-bcf4-ca443a2b3869",
+        "33e54c1f-44d0-4787-aca5-888f0570043f",
+        "b0d8e0bd-5e97-4917-ab6c-dc202af71cdb",
+        "fb7a2da8-0e28-4675-85e7-e377d61ee08e",
+        "15083c95-8255-4eb8-8319-02275a225638",
+        "5d7ce3d1-1daf-4cdf-b20c-519bbd71afe5",
+        "245faa05-7451-4ffc-bbb6-ed9720088e48",
+        "a0154977-6f73-4383-952a-fa1fbe8d6790",
+        "7c9aab48-2447-48ed-af90-07a59a34e492",
+        "f3b5cb72-1242-498b-9a63-9b6f31b9aaa8",
+        "ce84c2db-a27d-488d-839c-4c190fe6583f",
+        "a8f62439-d97c-48f5-b304-c3ebe754df0d",
+        "4939237d-41cf-47de-bf49-f6bb01af806a",
+        "2f5e4b4f-62ba-45df-8cb9-c355146b74b9",
+        "c4e2f8f1-54da-47bb-ae24-d54187dab033",
+        "c9dfd511-4ba4-410c-a4d7-4daf30584cab",
+        "40dcebc7-47fe-40d8-baba-72fbd87c238b",
+        "d485f0d5-4892-4ceb-a04f-fc7b8d3e5db3",
+        "505b35b9-fd8f-4a8e-ab36-f785b050a677",
+        "37ad3e6c-a66d-4d39-9b3e-bdbb1ee31d70",
+        "6ecffe32-12fc-4d44-a84c-5438b9d396de",
+        "132d4a20-9dbb-4115-b0f0-9bfe2d9f225d",
+        "8c76b67a-0bb8-48d2-9735-ddbbb321ad30",
+        "00923e3a-3696-41ef-ac7b-dec205731cc8",
+        "230fa60a-864c-4579-bb6b-14c41f35c849",
+        "b6d7d96c-651a-4214-ad3e-60cc0ab48b3f",
+        "62025db3-3345-4a78-8c06-94ff33b913c3",
+        "1b04eb5a-99dd-4c26-a62d-74e30220dec8",
+        "9f769387-d3ac-4e95-94e9-5e2ea4a9a937",
+        "2a2905c5-719d-404b-924f-788ca30bffa8",
+        "3b13857e-99ad-4c2c-a6ac-bee3a5162926",
+        "3f67649e-f490-4137-b9ce-fa8c28da2833",
+        "04796375-ffc5-4678-b4a9-38f468e981df",
+        "e7f12a4b-62cc-45e3-9413-c96d26b6c964",
+        "8042ebf3-ae80-4cf3-bf60-6d87f792dc1e",
+        "34fc85c1-5549-4780-b97c-2ef6b2915ef0",
+        "e6515619-1506-4059-9599-b0d273aeacb3",
+        "67ffd6dd-7953-4bb7-9f7f-ced1eaa4e346",
+        "19d7478b-43fe-4840-8d9a-f0552a28725b",
+        "7c41c735-1e61-44d1-810f-7c7817c1f5f9",
+        "394c798d-7ee1-4a9c-8a0b-0e50c377f0e5",
+        "46a2b68d-da67-4ae4-b11f-61850a7dc955",
+        "54814cec-3395-44d8-b690-66a9e6552c2a",
+        "19648b27-eb19-4aa5-abf6-9308f2260288",
+        "bf0cffcb-ab6d-4857-97d1-d24d33ce859f",
+        "0bfd808e-6e65-4f4e-9d44-d413868d9bdd",
+        "179ffc77-437c-4fcd-aa92-9adf7e9aae4a",
+        "f4fd2577-c3bc-4e5e-b5c1-4084a0b83312"
+      ]
+    },
+    {
+      "host": "poladcharkhesh.com",
+      "url": "https://poladcharkhesh.com/api/products",
+      "status": 200,
+      "count": 210,
+      "originalRecordsUnchanged": 110,
+      "createdRecords": 100,
+      "submittedFieldComparisons": 3298,
+      "submittedFieldsMatch": true,
+      "publicCatalogSha256": "1d855741462750fd40c97162b23cfb496b6da6b26e6b92defaef10fc78f06087",
+      "newProductIds": [
+        "9c4e0943-48ab-459f-b551-3b905d921361",
+        "f8247692-e58c-44a1-88d2-dbcf9bfbd545",
+        "206dd70d-53c3-454f-b70d-e82ad18a9b42",
+        "ec6df734-9dbd-44ae-a452-39752a8a9dc3",
+        "d9f40cc2-9d13-41a3-839a-aca479125a26",
+        "848845c7-fb62-43e7-aa32-4ef057c4ceb3",
+        "e8bfb642-d3c3-4548-a004-018898410ead",
+        "a2d068aa-709a-4623-b2fd-c95fe524eddf",
+        "8da10914-e809-4c91-968a-3f75fee5f722",
+        "cda0dedd-d223-43f2-bd65-d68db16cd0d4",
+        "01e210a3-8fdc-4643-af98-ba976a2d903a",
+        "2d8ae9a1-88da-4086-9f09-56dbe496d48f",
+        "72e86ee7-43c0-483f-949c-3ebbca2a36d0",
+        "02cc426e-c0ea-4b21-abd9-a56987a43930",
+        "1aad2467-6aec-42e1-b2fa-44409692c891",
+        "23481ba0-df26-4678-bf89-4adea88b7010",
+        "72570701-605c-49f9-adf5-ab5973cd44c1",
+        "c8a0236d-e96b-423c-b83c-61eccc6c3add",
+        "0fac04ee-cc2b-4630-8e02-f52f467bf95f",
+        "5d791e90-ca21-4e55-91d9-20f65ad788ba",
+        "6dc0ab05-e436-4f0b-81ae-7224ad115570",
+        "a6accbc1-7b8f-46e9-b25e-0a68480cea74",
+        "92118f79-40eb-4cdf-a005-2d9f6c26f27f",
+        "103d7908-7d9b-46b3-a515-5184a66d6a0a",
+        "c14eb07d-f9c0-4660-8007-d8b0d73bd195",
+        "23adcb0d-56c4-45bc-a7d3-f813544a060c",
+        "0d583226-2d99-4dc6-a03f-f95621d2969a",
+        "ce0d8dfd-0935-4662-822b-e155b6224ee6",
+        "7c1f766d-c4d0-41be-b940-30b1dd39d4ec",
+        "ca52bcbc-f723-4f40-9f50-9ba44a2a285f",
+        "79789280-d1d0-4e10-9dde-9070be8949c0",
+        "ddeb5a88-4819-493a-b43d-9bf78337617a",
+        "ca2ae4f1-6f58-4e5d-97b2-2e38ac71e495",
+        "ffe20436-de9f-49e4-b994-a6faec966a44",
+        "272ac09a-80ff-4a07-9074-57f5d6631d2a",
+        "0d349ea5-fbb8-49fc-8abd-88935c256391",
+        "f91cc153-5713-48ce-b0af-02c1f1a80d5c",
+        "9a5b40fa-6f00-4198-9766-9c7b24fa777f",
+        "d29564dc-e229-43ae-9963-ba0cb5926aae",
+        "4604cfbf-5a50-4a82-bc71-76ae1a61a450",
+        "e38f0027-f517-4dd3-9ad3-2feaa5c49044",
+        "ebcd5d60-2e0a-4ee0-9ce7-74f5c3c14e4b",
+        "571a5045-663a-4b4f-9645-57fc2a522031",
+        "52e666bd-24bc-4acb-8478-401e1d5adcf0",
+        "42438fd6-27f5-45b1-97c5-8d55492237cb",
+        "3ed0aaba-6851-4bef-9c40-b8cae099b870",
+        "ed2da9fd-d120-442f-8795-77516c523928",
+        "a71f2694-6756-48ab-a888-158877b35a14",
+        "d50b7681-97c6-4235-8108-4ad710192738",
+        "edbf2187-d1c6-43b4-9e63-8aec1ac331d3",
+        "4be37797-7854-40bd-bfb0-da8bf4b06910",
+        "2bdd24cf-2d62-4923-bef9-520fb9b57afa",
+        "9b336393-a791-407b-bcf4-ca443a2b3869",
+        "33e54c1f-44d0-4787-aca5-888f0570043f",
+        "b0d8e0bd-5e97-4917-ab6c-dc202af71cdb",
+        "fb7a2da8-0e28-4675-85e7-e377d61ee08e",
+        "15083c95-8255-4eb8-8319-02275a225638",
+        "5d7ce3d1-1daf-4cdf-b20c-519bbd71afe5",
+        "245faa05-7451-4ffc-bbb6-ed9720088e48",
+        "a0154977-6f73-4383-952a-fa1fbe8d6790",
+        "7c9aab48-2447-48ed-af90-07a59a34e492",
+        "f3b5cb72-1242-498b-9a63-9b6f31b9aaa8",
+        "ce84c2db-a27d-488d-839c-4c190fe6583f",
+        "a8f62439-d97c-48f5-b304-c3ebe754df0d",
+        "4939237d-41cf-47de-bf49-f6bb01af806a",
+        "2f5e4b4f-62ba-45df-8cb9-c355146b74b9",
+        "c4e2f8f1-54da-47bb-ae24-d54187dab033",
+        "c9dfd511-4ba4-410c-a4d7-4daf30584cab",
+        "40dcebc7-47fe-40d8-baba-72fbd87c238b",
+        "d485f0d5-4892-4ceb-a04f-fc7b8d3e5db3",
+        "505b35b9-fd8f-4a8e-ab36-f785b050a677",
+        "37ad3e6c-a66d-4d39-9b3e-bdbb1ee31d70",
+        "6ecffe32-12fc-4d44-a84c-5438b9d396de",
+        "132d4a20-9dbb-4115-b0f0-9bfe2d9f225d",
+        "8c76b67a-0bb8-48d2-9735-ddbbb321ad30",
+        "00923e3a-3696-41ef-ac7b-dec205731cc8",
+        "230fa60a-864c-4579-bb6b-14c41f35c849",
+        "b6d7d96c-651a-4214-ad3e-60cc0ab48b3f",
+        "62025db3-3345-4a78-8c06-94ff33b913c3",
+        "1b04eb5a-99dd-4c26-a62d-74e30220dec8",
+        "9f769387-d3ac-4e95-94e9-5e2ea4a9a937",
+        "2a2905c5-719d-404b-924f-788ca30bffa8",
+        "3b13857e-99ad-4c2c-a6ac-bee3a5162926",
+        "3f67649e-f490-4137-b9ce-fa8c28da2833",
+        "04796375-ffc5-4678-b4a9-38f468e981df",
+        "e7f12a4b-62cc-45e3-9413-c96d26b6c964",
+        "8042ebf3-ae80-4cf3-bf60-6d87f792dc1e",
+        "34fc85c1-5549-4780-b97c-2ef6b2915ef0",
+        "e6515619-1506-4059-9599-b0d273aeacb3",
+        "67ffd6dd-7953-4bb7-9f7f-ced1eaa4e346",
+        "19d7478b-43fe-4840-8d9a-f0552a28725b",
+        "7c41c735-1e61-44d1-810f-7c7817c1f5f9",
+        "394c798d-7ee1-4a9c-8a0b-0e50c377f0e5",
+        "46a2b68d-da67-4ae4-b11f-61850a7dc955",
+        "54814cec-3395-44d8-b690-66a9e6552c2a",
+        "19648b27-eb19-4aa5-abf6-9308f2260288",
+        "bf0cffcb-ab6d-4857-97d1-d24d33ce859f",
+        "0bfd808e-6e65-4f4e-9d44-d413868d9bdd",
+        "179ffc77-437c-4fcd-aa92-9adf7e9aae4a",
+        "f4fd2577-c3bc-4e5e-b5c1-4084a0b83312"
+      ]
+    }
+  ],
+  "domainsMatch": true,
+  "samplePages": [
+    {
+      "url": "https://poladcharkhesh.ir/product/snr-6000",
+      "effective": "https://poladcharkhesh.ir/product/snr-6000",
+      "code": "6000",
+      "language": "fa",
+      "status": 200,
+      "title": "بلبرینگ شیار عمیق تک‌ردیفه SNR 6000 | پولاد چرخش آرین تک",
+      "h1": "بلبرینگ شیار عمیق تک‌ردیفه SNR 6000",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "10 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "26 mm"
+        ],
+        [
+          "عرض B",
+          "8 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "4.8 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "1.97 kN"
+        ],
+        [
+          "وزن",
+          "0.018 kg"
+        ],
+        [
+          "سرعت مرجع",
+          "28000 rpm"
+        ],
+        [
+          "سرعت حرارتی",
+          "28000 rpm"
+        ],
+        [
+          "سرعت حدی",
+          "51000 rpm"
+        ],
+        [
+          "قفسه",
+          "فولاد پرس‌شده"
+        ],
+        [
+          "آب‌بندی",
+          "باز"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-6007llbcm-5k",
+      "effective": "https://poladcharkhesh.ir/product/ntn-6007llbcm-5k",
+      "code": "6007LLBCM/5K",
+      "language": "fa",
+      "status": 200,
+      "title": "بلبرینگ شیار عمیق تک‌ردیفه NTN 6007LLBCM/5K | پولاد چرخش آرین تک",
+      "h1": "بلبرینگ شیار عمیق تک‌ردیفه NTN 6007LLBCM/5K",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "35 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "62 mm"
+        ],
+        [
+          "عرض B",
+          "14 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "17.7 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "10.3 kN"
+        ],
+        [
+          "وزن",
+          "0.155 kg"
+        ],
+        [
+          "سرعت حدی",
+          "12000 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "12000 rpm"
+        ],
+        [
+          "قفسه",
+          "فولاد پرس‌شده"
+        ],
+        [
+          "آب‌بندی",
+          "آب‌بند غیرتماسی دوطرفه"
+        ],
+        [
+          "لقی",
+          "CM"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-7200",
+      "effective": "https://poladcharkhesh.ir/product/ntn-7200",
+      "code": "7200",
+      "language": "fa",
+      "status": 200,
+      "title": "بلبرینگ تماس زاویه‌ای تک‌ردیفه NTN 7200 | پولاد چرخش آرین تک",
+      "h1": "بلبرینگ تماس زاویه‌ای تک‌ردیفه NTN 7200",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "10 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "30 mm"
+        ],
+        [
+          "عرض B",
+          "9 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "6 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "2.74 kN"
+        ],
+        [
+          "وزن",
+          "0.029 kg"
+        ],
+        [
+          "سرعت حدی",
+          "37000 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "28000 rpm"
+        ],
+        [
+          "سرعت روغن",
+          "37000 rpm"
+        ],
+        [
+          "قفسه",
+          "فولاد پرس‌شده"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/snr-3200a",
+      "effective": "https://poladcharkhesh.ir/product/snr-3200a",
+      "code": "3200A",
+      "language": "fa",
+      "status": 200,
+      "title": "بلبرینگ تماس زاویه‌ای دو‌ردیفه SNR 3200A | پولاد چرخش آرین تک",
+      "h1": "بلبرینگ تماس زاویه‌ای دو‌ردیفه SNR 3200A",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "10 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "30 mm"
+        ],
+        [
+          "عرض B",
+          "14 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "7.6 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "4.55 kN"
+        ],
+        [
+          "وزن",
+          "0.043 kg"
+        ],
+        [
+          "سرعت مرجع",
+          "17000 rpm"
+        ],
+        [
+          "سرعت حرارتی",
+          "17000 rpm"
+        ],
+        [
+          "سرعت حدی",
+          "23000 rpm"
+        ],
+        [
+          "قفسه",
+          "پلی‌آمید"
+        ],
+        [
+          "آب‌بندی",
+          "باز"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-21319d1",
+      "effective": "https://poladcharkhesh.ir/product/ntn-21319d1",
+      "code": "21319D1",
+      "language": "fa",
+      "status": 200,
+      "title": "رولبرینگ بشکه‌ای NTN 21319D1 | پولاد چرخش آرین تک",
+      "h1": "رولبرینگ بشکه‌ای NTN 21319D1",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "95 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "200 mm"
+        ],
+        [
+          "عرض B",
+          "45 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "375 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "420 kN"
+        ],
+        [
+          "وزن",
+          "7.1 kg"
+        ],
+        [
+          "سرعت حدی",
+          "2700 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "2100 rpm"
+        ],
+        [
+          "سرعت روغن",
+          "2700 rpm"
+        ],
+        [
+          "قفسه",
+          "قفسهٔ یک‌تکه ماشین‌کاری‌شده؛ جنس نامشخص"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/snr-22208eaw33zz",
+      "effective": "https://poladcharkhesh.ir/product/snr-22208eaw33zz",
+      "code": "22208EAW33ZZ",
+      "language": "fa",
+      "status": 200,
+      "title": "رولبرینگ بشکه‌ای SNR 22208EAW33ZZ | پولاد چرخش آرین تک",
+      "h1": "رولبرینگ بشکه‌ای SNR 22208EAW33ZZ",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "40 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "80 mm"
+        ],
+        [
+          "عرض B",
+          "23 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "116 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "105 kN"
+        ],
+        [
+          "وزن",
+          "0.54 kg"
+        ],
+        [
+          "سرعت مرجع",
+          "8200 rpm"
+        ],
+        [
+          "سرعت حرارتی",
+          "8200 rpm"
+        ],
+        [
+          "سرعت حدی",
+          "11000 rpm"
+        ],
+        [
+          "قفسه",
+          "نامشخص"
+        ],
+        [
+          "آب‌بندی",
+          "محافظ فلزی دوطرفه (ZZ)"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-nu212",
+      "effective": "https://poladcharkhesh.ir/product/ntn-nu212",
+      "code": "NU212",
+      "language": "fa",
+      "status": 200,
+      "title": "رولبرینگ استوانه‌ای تک‌ردیفه NTN NU212 | پولاد چرخش آرین تک",
+      "h1": "رولبرینگ استوانه‌ای تک‌ردیفه NTN NU212",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "60 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "110 mm"
+        ],
+        [
+          "عرض B",
+          "22 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "76 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "75 kN"
+        ],
+        [
+          "وزن",
+          "0.821 kg"
+        ],
+        [
+          "سرعت حدی",
+          "7600 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "6400 rpm"
+        ],
+        [
+          "سرعت روغن",
+          "7600 rpm"
+        ],
+        [
+          "قفسه",
+          "فولاد پرس‌شده"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-30214u",
+      "effective": "https://poladcharkhesh.ir/product/ntn-30214u",
+      "code": "30214U",
+      "language": "fa",
+      "status": 200,
+      "title": "رولبرینگ مخروطی تک‌ردیفه NTN 30214U | پولاد چرخش آرین تک",
+      "h1": "رولبرینگ مخروطی تک‌ردیفه NTN 30214U",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "70 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "125 mm"
+        ],
+        [
+          "عرض B",
+          "26.25 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "131 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "162 kN"
+        ],
+        [
+          "وزن",
+          "1.26 kg"
+        ],
+        [
+          "سرعت حدی",
+          "3900 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "2900 rpm"
+        ],
+        [
+          "سرعت روغن",
+          "3900 rpm"
+        ],
+        [
+          "قفسه",
+          "فولاد پرس‌شده"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "—"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-4t-18790-18720",
+      "effective": "https://poladcharkhesh.ir/product/ntn-4t-18790-18720",
+      "code": "4T-18790/18720",
+      "language": "fa",
+      "status": 200,
+      "title": "رولبرینگ مخروطی تک‌ردیفه NTN 4T-18790/18720 | پولاد چرخش آرین تک",
+      "h1": "رولبرینگ مخروطی تک‌ردیفه NTN 4T-18790/18720",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "50.8 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "85 mm"
+        ],
+        [
+          "عرض B",
+          "17.462 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "55 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "65 kN"
+        ],
+        [
+          "وزن",
+          "0.375 kg"
+        ],
+        [
+          "سرعت حدی",
+          "5600 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "4200 rpm"
+        ],
+        [
+          "سرعت روغن",
+          "5600 rpm"
+        ],
+        [
+          "قفسه",
+          "فولاد پرس‌شده"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "—"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-na4903ll-3as",
+      "effective": "https://poladcharkhesh.ir/product/ntn-na4903ll-3as",
+      "code": "NA4903LL/3AS",
+      "language": "fa",
+      "status": 200,
+      "title": "رولبرینگ سوزنی با رینگ ماشین‌کاری‌شده و رینگ داخلی NTN NA4903LL/3AS | پولاد چرخش آرین تک",
+      "h1": "رولبرینگ سوزنی با رینگ ماشین‌کاری‌شده و رینگ داخلی NTN NA4903LL/3AS",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "17 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "30 mm"
+        ],
+        [
+          "عرض B",
+          "13 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "8.5 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "11.9 kN"
+        ],
+        [
+          "وزن",
+          "0.039 kg"
+        ],
+        [
+          "سرعت حدی",
+          "9000 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "9000 rpm"
+        ],
+        [
+          "قفسه",
+          "نامشخص"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.ir/product/ntn-51101",
+      "effective": "https://poladcharkhesh.ir/product/ntn-51101",
+      "code": "51101",
+      "language": "fa",
+      "status": 200,
+      "title": "بلبرینگ کف‌گرد یک‌طرفه NTN 51101 | پولاد چرخش آرین تک",
+      "h1": "بلبرینگ کف‌گرد یک‌طرفه NTN 51101",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "مشخصه",
+          "مقدار ثبت‌شده"
+        ],
+        [
+          "قطر داخلی d",
+          "12 mm"
+        ],
+        [
+          "قطر خارجی D",
+          "26 mm"
+        ],
+        [
+          "عرض B",
+          "9 mm"
+        ],
+        [
+          "ظرفیت بار دینامیکی C",
+          "10.3 kN"
+        ],
+        [
+          "ظرفیت بار استاتیکی C₀",
+          "15.4 kN"
+        ],
+        [
+          "وزن",
+          "0.023 kg"
+        ],
+        [
+          "سرعت حدی",
+          "9200 rpm"
+        ],
+        [
+          "سرعت گریس",
+          "6400 rpm"
+        ],
+        [
+          "سرعت روغن",
+          "9200 rpm"
+        ],
+        [
+          "قفسه",
+          "نامشخص"
+        ],
+        [
+          "آب‌بندی",
+          "نامشخص"
+        ],
+        [
+          "لقی",
+          "—"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/snr-6000",
+      "effective": "https://poladcharkhesh.com/product/snr-6000",
+      "code": "6000",
+      "language": "en",
+      "status": 200,
+      "title": "SNR 6000 single-row deep groove ball bearing | Polad Charkhesh Arian Tak",
+      "h1": "SNR 6000 single-row deep groove ball bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "10 mm"
+        ],
+        [
+          "Outside diameter D",
+          "26 mm"
+        ],
+        [
+          "Width B",
+          "8 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "4.8 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "1.97 kN"
+        ],
+        [
+          "Weight",
+          "0.018 kg"
+        ],
+        [
+          "Reference speed",
+          "28000 rpm"
+        ],
+        [
+          "Thermal speed rating",
+          "28000 rpm"
+        ],
+        [
+          "Limiting speed",
+          "51000 rpm"
+        ],
+        [
+          "Cage",
+          "Pressed steel"
+        ],
+        [
+          "Sealing",
+          "Open"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-6007llbcm-5k",
+      "effective": "https://poladcharkhesh.com/product/ntn-6007llbcm-5k",
+      "code": "6007LLBCM/5K",
+      "language": "en",
+      "status": 200,
+      "title": "NTN 6007LLBCM/5K single-row deep groove ball bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN 6007LLBCM/5K single-row deep groove ball bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "35 mm"
+        ],
+        [
+          "Outside diameter D",
+          "62 mm"
+        ],
+        [
+          "Width B",
+          "14 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "17.7 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "10.3 kN"
+        ],
+        [
+          "Weight",
+          "0.155 kg"
+        ],
+        [
+          "Limiting speed",
+          "12000 rpm"
+        ],
+        [
+          "Grease speed",
+          "12000 rpm"
+        ],
+        [
+          "Cage",
+          "Pressed steel"
+        ],
+        [
+          "Sealing",
+          "Non-contact seals on both sides"
+        ],
+        [
+          "Clearance",
+          "CM"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-7200",
+      "effective": "https://poladcharkhesh.com/product/ntn-7200",
+      "code": "7200",
+      "language": "en",
+      "status": 200,
+      "title": "NTN 7200 single-row angular contact ball bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN 7200 single-row angular contact ball bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "10 mm"
+        ],
+        [
+          "Outside diameter D",
+          "30 mm"
+        ],
+        [
+          "Width B",
+          "9 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "6 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "2.74 kN"
+        ],
+        [
+          "Weight",
+          "0.029 kg"
+        ],
+        [
+          "Limiting speed",
+          "37000 rpm"
+        ],
+        [
+          "Grease speed",
+          "28000 rpm"
+        ],
+        [
+          "Oil speed",
+          "37000 rpm"
+        ],
+        [
+          "Cage",
+          "Pressed steel"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/snr-3200a",
+      "effective": "https://poladcharkhesh.com/product/snr-3200a",
+      "code": "3200A",
+      "language": "en",
+      "status": 200,
+      "title": "SNR 3200A double-row angular contact ball bearing | Polad Charkhesh Arian Tak",
+      "h1": "SNR 3200A double-row angular contact ball bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "10 mm"
+        ],
+        [
+          "Outside diameter D",
+          "30 mm"
+        ],
+        [
+          "Width B",
+          "14 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "7.6 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "4.55 kN"
+        ],
+        [
+          "Weight",
+          "0.043 kg"
+        ],
+        [
+          "Reference speed",
+          "17000 rpm"
+        ],
+        [
+          "Thermal speed rating",
+          "17000 rpm"
+        ],
+        [
+          "Limiting speed",
+          "23000 rpm"
+        ],
+        [
+          "Cage",
+          "Polyamide"
+        ],
+        [
+          "Sealing",
+          "Open"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-21319d1",
+      "effective": "https://poladcharkhesh.com/product/ntn-21319d1",
+      "code": "21319D1",
+      "language": "en",
+      "status": 200,
+      "title": "NTN 21319D1 spherical roller bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN 21319D1 spherical roller bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "95 mm"
+        ],
+        [
+          "Outside diameter D",
+          "200 mm"
+        ],
+        [
+          "Width B",
+          "45 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "375 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "420 kN"
+        ],
+        [
+          "Weight",
+          "7.1 kg"
+        ],
+        [
+          "Limiting speed",
+          "2700 rpm"
+        ],
+        [
+          "Grease speed",
+          "2100 rpm"
+        ],
+        [
+          "Oil speed",
+          "2700 rpm"
+        ],
+        [
+          "Cage",
+          "One-piece machined cage; material not specified"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/snr-22208eaw33zz",
+      "effective": "https://poladcharkhesh.com/product/snr-22208eaw33zz",
+      "code": "22208EAW33ZZ",
+      "language": "en",
+      "status": 200,
+      "title": "SNR 22208EAW33ZZ spherical roller bearing | Polad Charkhesh Arian Tak",
+      "h1": "SNR 22208EAW33ZZ spherical roller bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "40 mm"
+        ],
+        [
+          "Outside diameter D",
+          "80 mm"
+        ],
+        [
+          "Width B",
+          "23 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "116 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "105 kN"
+        ],
+        [
+          "Weight",
+          "0.54 kg"
+        ],
+        [
+          "Reference speed",
+          "8200 rpm"
+        ],
+        [
+          "Thermal speed rating",
+          "8200 rpm"
+        ],
+        [
+          "Limiting speed",
+          "11000 rpm"
+        ],
+        [
+          "Cage",
+          "Not specified"
+        ],
+        [
+          "Sealing",
+          "Metal shields on both sides (ZZ)"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-nu212",
+      "effective": "https://poladcharkhesh.com/product/ntn-nu212",
+      "code": "NU212",
+      "language": "en",
+      "status": 200,
+      "title": "NTN NU212 single-row cylindrical roller bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN NU212 single-row cylindrical roller bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "60 mm"
+        ],
+        [
+          "Outside diameter D",
+          "110 mm"
+        ],
+        [
+          "Width B",
+          "22 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "76 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "75 kN"
+        ],
+        [
+          "Weight",
+          "0.821 kg"
+        ],
+        [
+          "Limiting speed",
+          "7600 rpm"
+        ],
+        [
+          "Grease speed",
+          "6400 rpm"
+        ],
+        [
+          "Oil speed",
+          "7600 rpm"
+        ],
+        [
+          "Cage",
+          "Pressed steel"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-30214u",
+      "effective": "https://poladcharkhesh.com/product/ntn-30214u",
+      "code": "30214U",
+      "language": "en",
+      "status": 200,
+      "title": "NTN 30214U single-row tapered roller bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN 30214U single-row tapered roller bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "70 mm"
+        ],
+        [
+          "Outside diameter D",
+          "125 mm"
+        ],
+        [
+          "Width B",
+          "26.25 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "131 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "162 kN"
+        ],
+        [
+          "Weight",
+          "1.26 kg"
+        ],
+        [
+          "Limiting speed",
+          "3900 rpm"
+        ],
+        [
+          "Grease speed",
+          "2900 rpm"
+        ],
+        [
+          "Oil speed",
+          "3900 rpm"
+        ],
+        [
+          "Cage",
+          "Pressed steel"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "—"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-4t-18790-18720",
+      "effective": "https://poladcharkhesh.com/product/ntn-4t-18790-18720",
+      "code": "4T-18790/18720",
+      "language": "en",
+      "status": 200,
+      "title": "NTN 4T-18790/18720 single-row tapered roller bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN 4T-18790/18720 single-row tapered roller bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "50.8 mm"
+        ],
+        [
+          "Outside diameter D",
+          "85 mm"
+        ],
+        [
+          "Width B",
+          "17.462 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "55 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "65 kN"
+        ],
+        [
+          "Weight",
+          "0.375 kg"
+        ],
+        [
+          "Limiting speed",
+          "5600 rpm"
+        ],
+        [
+          "Grease speed",
+          "4200 rpm"
+        ],
+        [
+          "Oil speed",
+          "5600 rpm"
+        ],
+        [
+          "Cage",
+          "Pressed steel"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "—"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-na4903ll-3as",
+      "effective": "https://poladcharkhesh.com/product/ntn-na4903ll-3as",
+      "code": "NA4903LL/3AS",
+      "language": "en",
+      "status": 200,
+      "title": "NTN NA4903LL/3AS machined-ring needle roller bearing with inner ring | Polad Charkhesh Arian Tak",
+      "h1": "NTN NA4903LL/3AS machined-ring needle roller bearing with inner ring",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "17 mm"
+        ],
+        [
+          "Outside diameter D",
+          "30 mm"
+        ],
+        [
+          "Width B",
+          "13 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "8.5 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "11.9 kN"
+        ],
+        [
+          "Weight",
+          "0.039 kg"
+        ],
+        [
+          "Limiting speed",
+          "9000 rpm"
+        ],
+        [
+          "Grease speed",
+          "9000 rpm"
+        ],
+        [
+          "Cage",
+          "Not specified"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "CN"
+        ]
+      ]
+    },
+    {
+      "url": "https://poladcharkhesh.com/product/ntn-51101",
+      "effective": "https://poladcharkhesh.com/product/ntn-51101",
+      "code": "51101",
+      "language": "en",
+      "status": 200,
+      "title": "NTN 51101 single-direction thrust ball bearing | Polad Charkhesh Arian Tak",
+      "h1": "NTN 51101 single-direction thrust ball bearing",
+      "checks": {
+        "status200": true,
+        "language": true,
+        "canonical": true,
+        "codeInHeading": true,
+        "descriptionVisible": true,
+        "officialSourceLinked": true,
+        "d": true,
+        "D": true,
+        "B": true,
+        "weightKg": true,
+        "crKn": true,
+        "corKn": true,
+        "speedLimitingRpm": true
+      },
+      "passed": true,
+      "specificationRows": [
+        [
+          "Property",
+          "Recorded value"
+        ],
+        [
+          "Bore diameter d",
+          "12 mm"
+        ],
+        [
+          "Outside diameter D",
+          "26 mm"
+        ],
+        [
+          "Width B",
+          "9 mm"
+        ],
+        [
+          "Dynamic load rating C",
+          "10.3 kN"
+        ],
+        [
+          "Static load rating C₀",
+          "15.4 kN"
+        ],
+        [
+          "Weight",
+          "0.023 kg"
+        ],
+        [
+          "Limiting speed",
+          "9200 rpm"
+        ],
+        [
+          "Grease speed",
+          "6400 rpm"
+        ],
+        [
+          "Oil speed",
+          "9200 rpm"
+        ],
+        [
+          "Cage",
+          "Not specified"
+        ],
+        [
+          "Sealing",
+          "Not specified"
+        ],
+        [
+          "Clearance",
+          "—"
+        ]
+      ]
+    }
+  ],
+  "samplePagesPassed": 22,
+  "samplePagesTotal": 22
+}
