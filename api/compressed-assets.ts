@@ -9,7 +9,11 @@ export function compressedAssets(folder: string): RequestHandler {
     const file = path.join(folder, req.path.slice(1));
     res.vary('Accept-Encoding');
     const choices = [existsSync(file + '.br') && 'br', existsSync(file + '.gz') && 'gzip', 'identity'].filter(Boolean) as string[];
-    const encoding = req.acceptsEncodings(choices);
+    let encoding = req.acceptsEncodings(choices);
+    // Browsers commonly list gzip before br with equal implicit q=1. Prefer
+    // the smaller build artifact for that tie; weighted requests keep negotiation.
+    const bare = (req.get('Accept-Encoding') || '').toLowerCase().split(',').map(value => value.trim());
+    if (encoding === 'gzip' && choices.includes('br') && bare.includes('br') && bare.includes('gzip') && req.acceptsEncodings('br')) encoding = 'br';
     if (!encoding) return res.sendStatus(406);
     if (encoding === 'identity') return next();
     res.type(path.extname(file)).set('Content-Encoding', encoding);

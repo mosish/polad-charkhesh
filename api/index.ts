@@ -125,6 +125,9 @@ app.get('/sitemap.xml', (req, res) => {
       + [['en', false], ['fa', true], ['x-default', false]].map(([lang, persian]) => '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(pageUrl(route, seo, Boolean(persian))) + '"/>').join('') + '</url>').join('') + '</urlset>');
 });
 if (production) {
+  const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8');
+  const styleLinks = [...clientTemplate.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"/g)]
+    .map(match => `<${match[1]}>; rel=preload; as=style`);
   for(const folder of ['fonts','reference-images/optimized','brand']){
     app.use('/'+folder,express.static(path.resolve('dist/client',folder),{
       setHeaders(res,file){
@@ -156,7 +159,7 @@ if (production) {
     const seo = setting('seo'), company = setting('company'), content = setting('content'), products = allProducts();
     const data = metadataFor(routePath, fa, seo, company, p ?? undefined, content, products, req.url.split('?')[1] || '');
     if (!indexingEnabled) data.robots = 'noindex,nofollow';
-    let html = readFileSync(path.resolve('dist/client/index.html'), 'utf8')
+    let html = clientTemplate
       .replace('<html lang="en">', `<html lang="${fa ? 'fa' : 'en'}" dir="${fa ? 'rtl' : 'ltr'}">`)
       .replace(/<title>.*?<\/title>/s, '')
       .replace(/<meta name="description"[^>]*>/, '')
@@ -165,6 +168,7 @@ if (production) {
     // Published records are preserved; only the copy dictionary is language-scoped.
     // No account, draft, session, archived product or inquiry data is embedded.
     if (!data.privatePage) html = html.replace('</body>', `<script id="public-data" type="application/json">${jsonForHtml({ company, ...compactPublicContent(content, fa), products, seo, fa, indexingEnabled })}</script></body>`);
+    if (styleLinks.length) res.set('Link', styleLinks.join(', '));
     res.set('Cache-Control', data.privatePage ? 'private, no-store' : 'no-cache');
     res.set('X-Robots-Tag', data.robots.startsWith('index,follow') ? 'index, follow' : 'noindex, nofollow');
     res.status(data.missing ? 404 : 200).send(html);

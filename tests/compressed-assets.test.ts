@@ -36,6 +36,8 @@ void test('static asset negotiation preserves bytes, MIME, caching and path boun
       if (encoding !== 'identity') assert.match(result.headers['cache-control']!, /immutable/);
     }
     assert.equal((await request('br;q=0,gzip;q=1')).headers['content-encoding'], 'gzip');
+    assert.equal((await request('gzip, deflate, br')).headers['content-encoding'], 'br');
+    assert.equal((await request('br;q=0.5,gzip;q=1')).headers['content-encoding'], 'gzip');
     assert.equal((await request('br;q=0,gzip;q=0,identity;q=0')).status, 406);
     assert.equal((await request('br', '/assets/site-123.css', 'HEAD')).bytes.length, 0);
     assert.equal((await request('br', '/assets/%2e%2e/private.css')).status, 404);
