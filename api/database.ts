@@ -50,6 +50,12 @@ db.exec(`CREATE TABLE IF NOT EXISTS website_pageviews(
   views INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(day,domain,path,language));
 CREATE TABLE IF NOT EXISTS website_statistics_metadata(id INTEGER PRIMARY KEY CHECK(id=1),started_at TEXT NOT NULL);`);
 db.prepare('INSERT OR IGNORE INTO website_statistics_metadata VALUES(1,?)').run(new Date().toISOString());
+db.exec(`CREATE TABLE IF NOT EXISTS website_contact_events(
+  day TEXT NOT NULL,domain TEXT NOT NULL,path TEXT NOT NULL,language TEXT NOT NULL,
+  channel TEXT NOT NULL CHECK(channel IN('phone','email','inquiry')),
+  events INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(day,domain,path,language,channel));
+CREATE TABLE IF NOT EXISTS website_contact_metadata(id INTEGER PRIMARY KEY CHECK(id=1),started_at TEXT NOT NULL);`);
+db.prepare('INSERT OR IGNORE INTO website_contact_metadata VALUES(1,?)').run(new Date().toISOString());
 export function transaction<T>(fn: () => T): T {
   db.exec('BEGIN IMMEDIATE');
   try {

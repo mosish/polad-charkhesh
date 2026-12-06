@@ -7,6 +7,7 @@ import { setting, putSetting, db, audit, parse } from './database';
 import { authenticated, limit } from './security';
 import { validateSettings } from './validation';
 import { indexingEnabled } from './indexing';
+import { recordContactAction } from './analytics';
 export const content = Router();
 for (const kind of ['company', 'content', 'seo']) {
   content.get('/' + kind, (_req, res) => res.json({ data: setting(kind), ...(kind === 'seo' ? { indexingEnabled } : {}) }));
@@ -65,6 +66,10 @@ content.post('/inquiries', limit('inquiries', 5, 3600000), (req: ApiRequest, res
       message: message.trim(),
     }),
   );
+  try {
+    if (req.get('DNT') !== '1' && req.get('Sec-GPC') !== '1')
+      recordContactAction(req.hostname.toLowerCase(), '/', req.hostname.endsWith('.ir') ? 'fa' : 'en', 'inquiry');
+  } catch { /* A statistics failure must not turn a saved enquiry into a failed form. */ }
   res.status(201).json({ id, success: true });
 });
 content.get('/inquiries', authenticated, (_req, res) =>

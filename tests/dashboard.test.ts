@@ -49,6 +49,40 @@ async function report(body: unknown, headers: Record<string, string> = {}) {
   });
 }
 
+void test('contact aggregates exclude personal fields, honour privacy, and separate form receipt from link clicks', async () => {
+  database.db.exec('DELETE FROM website_contact_events');
+  const send = (body: unknown, headers: Record<string, string> = {}) => fetch(base + '/api/analytics/contact', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base, 'User-Agent': 'StatisticsIntegrationTest', ...headers },
+    body: JSON.stringify(body),
+  });
+  const body = { path: '/catalog/ball-bearings', language: 'fa', channel: 'phone' };
+  assert.equal((await send(body, { Origin: 'https://other.example' })).status, 403);
+  assert.equal((await send(body, { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
+  for (const extra of [{ email: 'private@example.test' }, { href: 'tel:+0000000' }, { channel: 'inquiry' }, { path: '/admin' }, { path: '/catalog?q=private' }])
+    assert.equal((await send({ ...body, ...extra })).status, 400);
+  for (const headers of [{ DNT: '1' }, { 'Sec-GPC': '1' }, { 'User-Agent': 'Googlebot' }] as Record<string, string>[])
+    assert.equal((await send(body, headers)).status, 204);
+  assert.equal(database.db.prepare('SELECT COUNT(*) n FROM website_contact_events').get()!.n, 0);
+  assert.equal((await send(body)).status, 204);
+  assert.equal((await send({ ...body, channel: 'email' })).status, 204);
+  const columns = database.db.prepare('PRAGMA table_info(website_contact_events)').all().map(row => row.name);
+  assert.deepEqual(columns, ['day', 'domain', 'path', 'language', 'channel', 'events']);
+  let channels = analytics.websiteStatistics().contactActions!.channels;
+  assert.equal(channels.find(item => item.channel === 'phone')!.last7Days, 1);
+  assert.equal(channels.find(item => item.channel === 'email')!.last7Days, 1);
+  assert.equal(channels.find(item => item.channel === 'inquiry')!.last7Days, 0);
+  const invalidForm = await fetch(base + '/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: JSON.stringify({ name: '' }) });
+  assert.equal(invalidForm.status, 400);
+  const form = await fetch(base + '/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: JSON.stringify({ name: 'Synthetic test', phone: '0000000000', email: 'synthetic@example.test', message: 'Synthetic technical enquiry for the isolated integration test.' }) });
+  assert.equal(form.status, 201);
+  channels = analytics.websiteStatistics().contactActions!.channels;
+  assert.equal(channels.find(item => item.channel === 'inquiry')!.last7Days, 1);
+  assert.equal((await fetch(base + '/api/analytics/contact')).status, 404);
+  database.db.prepare('INSERT INTO website_contact_events VALUES(?,?,?,?,?,?)').run('2000-01-01', 'localhost', '/', 'fa', 'phone', 9);
+  analytics.pruneWebsiteStatistics(new Date(Date.now() + 86_400_000));
+  assert.equal(database.db.prepare("SELECT COUNT(*) n FROM website_contact_events WHERE day='2000-01-01'").get()!.n, 0);
+});
+
 void test('private dashboard requires an assured session; editor may read coarse metrics', async () => {
   assert.equal((await fetch(base + '/api/system/dashboard')).status, 401);
   // Obtain a real signed enrollment cookie through the existing account flow.

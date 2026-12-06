@@ -2,6 +2,19 @@ import type { BearingProduct } from './product';
 
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 
+// These legacy catalog identifiers contain prose after the designation. Only
+// omit that prose when the published name already contains the full designation.
+// The stored code, technical table and schema identifier remain unchanged.
+const annotatedDesignations = new Map([
+  ['1309 EKTN9 (Self-Aligning Tapered Bore)', '1309 EKTN9'],
+  ['INA NK 25/20 Heavy Needle Roller', 'INA NK 25/20'],
+  ['23228 CC/W33 (Heavy Mining SAG Mill)', '23228 CC/W33'],
+]);
+export function productNameContainsCode(name: string, code: string) {
+  const normalize = (value: string) => value.toUpperCase().replace(/[\s-]+/g, '');
+  return normalize(name).includes(normalize(annotatedDesignations.get(code) || code));
+}
+
 /** A sole recorded brand plus a source naming this designation; never infer from media. */
 export function documentedManufacturer(product: BearingProduct): string | undefined {
   const brands = [...new Map(product.brands.map(brand => [brand.trim().toUpperCase(), brand.trim()])).values()].filter(Boolean);
@@ -22,8 +35,7 @@ export function documentedManufacturer(product: BearingProduct): string | undefi
 
 export function productHeading(product: BearingProduct, fa: boolean) {
   let name = tidy(product[fa ? 'nameFa' : 'nameEn']) || product.code;
-  const normalized = (text: string) => text.toUpperCase().replace(/[\s-]+/g, '');
-  if (!normalized(name).includes(normalized(product.code))) name += ' ' + product.code;
+  if (!productNameContainsCode(name, product.code)) name += ' ' + product.code;
   const manufacturer = documentedManufacturer(product);
   if (manufacturer && !name.toUpperCase().includes(manufacturer.toUpperCase()))
     name += fa ? ' برند ' + manufacturer : ' · ' + manufacturer;

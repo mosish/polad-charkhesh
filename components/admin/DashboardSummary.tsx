@@ -385,6 +385,18 @@ export default function DashboardSummary({
               </ol>
             </div>
           )}
+          {website.contactActions && <div className="dashboard-top-pages">
+            <h3>{t('Contact actions', 'اقدام‌های تماس')}</h3>
+            <p>{t('Measurement started: ', 'شروع اندازه‌گیری: ')}{new Date(website.contactActions.startedAt).toLocaleDateString(fa ? 'fa-IR' : 'en-GB')}</p>
+            <table className="product-spec-table">
+              <thead><tr><th>{t('Action', 'اقدام')}</th><th>{t('7 days', '۷ روز')}</th><th>{t('30 days', '۳۰ روز')}</th></tr></thead>
+              <tbody>{website.contactActions.channels.map(item => <tr key={item.channel}>
+                <th scope="row">{item.channel === 'phone' ? t('Phone link clicks', 'کلیک پیوند تلفن') : item.channel === 'email' ? t('Email link clicks', 'کلیک پیوند ایمیل') : t('Accepted enquiry forms', 'فرم‌های استعلام ثبت‌شده')}</th>
+                <td>{number(item.last7Days)}</td><td>{number(item.last30Days)}</td>
+              </tr>)}</tbody>
+            </table>
+            <p>{t('Link clicks do not confirm a completed call or sent email. Form counts confirm receipt; qualified technical enquiries are assessed separately. Privacy opt-outs are excluded.', 'کلیک پیوند، برقراری تماس یا ارسال ایمیل را تأیید نمی‌کند. شمارش فرم، دریافت آن را نشان می‌دهد؛ استعلام فنی واجد شرایط جداگانه ارزیابی می‌شود. موارد انصراف از آمارگیری محاسبه نمی‌شوند.')}</p>
+          </div>}
           <p className="dashboard-footnote">
             {t(
               'Page views, not unique visitors. No tracking cookies or stored visitor IPs. Tehran time · refreshes every 30 seconds · 90-day aggregate retention.',

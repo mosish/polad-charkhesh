@@ -13,6 +13,7 @@ import { catalogHubGuides } from '../domain/catalog-hub-guides';
 import { ballBearingExamples, ballBearingIntro } from '../domain/ball-bearing-navigation';
 import { ballBearingLearning } from '../domain/ball-bearing-learning';
 import { technicalTextParts } from '../domain/technical-text';
+import { productEnquiry } from '../domain/product-enquiry';
 const technical = (text: string) => technicalTextParts(text).map(part => part.ltr ? `<bdi dir="ltr">${e(part.text)}</bdi>` : e(part.text)).join('');
 function publicUrl(value: unknown, image = false) {
   if (typeof value !== 'string') return '#';
@@ -106,6 +107,8 @@ export function initialPublicHtml(
         '</ul>';
     if (p.pdfUrl)
       body += `<h2>${t('Product documents', 'مستندات محصول')}</h2><a href="${publicUrl(p.pdfUrl)}">${e(p.code)} PDF</a>`;
+    const enquiry = productEnquiry(p, fa);
+    body += `<section class="product-enquiry-guide"><h2>${e(enquiry.title)}</h2><ul>${enquiry.steps.map(step => `<li>${e(step)}</li>`).join('')}</ul><p>${e(enquiry.sourceNote)}</p><a class="button" href="${href('/#contact')}">${e(enquiry.contact)}</a></section>`;
     body +=
       `<h2>${t('Related components', 'قطعات مرتبط')}</h2>` +
       listing(relatedComponents(p, products)) +

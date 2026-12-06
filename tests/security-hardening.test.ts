@@ -128,6 +128,8 @@ void test('Cloudflare token validation rejects forged, expired and wrong-audienc
   for (const [p, method, q] of [['/admin/', 'GET', {}], ['/api/auth/login', 'POST', {}], ['/api/products', 'PUT', {}], ['/api/products', 'GET', { includeArchived: 'true' }], ['/api/inquiries', 'GET', {}], ['/', 'GET', { preview: '1' }]] as const)
     assert.equal(protectedAccessPath(p, method, q), true);
   assert.equal(protectedAccessPath('/api/inquiries', 'POST', {}), false);
+  assert.equal(protectedAccessPath('/api/analytics/contact', 'POST', {}), false);
+  assert.equal(protectedAccessPath('/api/analytics/contact', 'GET', {}), true);
   assert.equal(protectedAccessPath('/api/products', 'GET', {}), false);
 });
 void test('embedded JSON round-trips script delimiters and Unicode separators safely', () => {

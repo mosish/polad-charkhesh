@@ -78,6 +78,9 @@ export function pruneWebsiteStatistics(now = new Date()) {
     db.prepare('DELETE FROM website_pageviews WHERE day<?').run(
       shiftDay(day, -(retentionDays - 1)),
     );
+    db.prepare('DELETE FROM website_contact_events WHERE day<?').run(
+      shiftDay(day, -(retentionDays - 1)),
+    );
     lastPrunedDay = day;
   }
 }
@@ -126,6 +129,33 @@ analytics.post('/pageview', (req, res) => {
   res.sendStatus(204);
 });
 
+const publicDomains = ['poladcharkhesh.ir', 'poladcharkhesh.com', 'localhost', '127.0.0.1'];
+export function recordContactAction(domain: string, route: string, language: string, channel: 'phone' | 'email' | 'inquiry') {
+  if (!publicDomains.includes(domain)) return;
+  pruneWebsiteStatistics();
+  db.prepare(`INSERT INTO website_contact_events VALUES(?,?,?,?,?,1)
+    ON CONFLICT(day,domain,path,language,channel) DO UPDATE SET events=events+1`)
+    .run(statisticsDay(), domain, route, language, channel);
+}
+analytics.post('/contact', (req, res) => {
+  if (req.get('origin') !== `${req.protocol}://${req.get('host')}` ||
+      (req.get('sec-fetch-site') && req.get('sec-fetch-site') !== 'same-origin'))
+    return res.status(403).json({ error: 'Same-origin contact event required.' });
+  if (req.get('DNT') === '1' || req.get('Sec-GPC') === '1' ||
+      /bot|crawler|spider|headless|lighthouse|slurp/i.test(req.get('user-agent') || ''))
+    return res.sendStatus(204);
+  const route = trackedPath(req.body?.path);
+  const { language, channel } = req.body || {};
+  if (!route || !['fa', 'en'].includes(language) || !['phone', 'email'].includes(channel) ||
+      !publicDomains.includes(req.hostname.toLowerCase()) ||
+      Object.keys(req.body || {}).some(key => !['path', 'language', 'channel'].includes(key)))
+    return res.status(400).json({ error: 'Invalid public contact event.' });
+  if (!admitted(req.ip || '', Date.now()))
+    return res.status(429).json({ error: 'Contact event limit reached.' });
+  recordContactAction(req.hostname.toLowerCase(), route, language, channel);
+  return res.sendStatus(204);
+});
+
 export function websiteStatistics(now = new Date()): WebsiteStatistics {
   const today = statisticsDay(now),
     yesterday = shiftDay(today, -1);
@@ -154,6 +184,13 @@ export function websiteStatistics(now = new Date()): WebsiteStatistics {
     ),
     timezone: 'Asia/Tehran',
     retentionDays,
+    contactActions: {
+      startedAt: String(db.prepare('SELECT started_at FROM website_contact_metadata WHERE id=1').get()!.started_at),
+      channels: (['phone', 'email', 'inquiry'] as const).map(channel => {
+        const totalContacts = (from: string) => Number(db.prepare('SELECT COALESCE(SUM(events),0) n FROM website_contact_events WHERE channel=? AND day BETWEEN ? AND ?').get(channel, from, today)!.n);
+        return { channel, last7Days: totalContacts(since7), last30Days: totalContacts(since30) };
+      }),
+    },
     today: total(today),
     yesterday: total(yesterday, yesterday),
     last7Days: total(since7),
