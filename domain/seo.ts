@@ -4,7 +4,7 @@ import type { CompanyContactInfo } from './company';
 import { mediaFor } from '../lib/media';
 import { breadcrumbsFor } from './breadcrumbs';
 import { catalogHubForPath, productBelongsToHub } from './catalog-hubs';
-import { productHeading } from './product-presentation';
+import { productHeading, productNameContainsCode } from './product-presentation';
 
 export const seoDefaults = {
   titleEn: 'Polad Charkhesh Arian Tak | Industrial Bearings & Engineering',
@@ -107,7 +107,10 @@ const tidy = (v: unknown) =>
   typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '';
 export function productSeo(p: BearingProduct, fa: boolean) {
   const name = tidy(p[fa ? 'nameFa' : 'nameEn']) || p.code;
-  const title = `${name.includes(p.code) ? name : p.code + ' ' + name} | ${fa ? 'پولاد چرخش آرین تک' : 'Polad Charkhesh Arian Tak'}`;
+  const brand = fa ? 'پولاد چرخش آرین تک' : 'Polad Charkhesh Arian Tak';
+  const legacyTitle = `${name.includes(p.code) ? name : p.code + ' ' + name} | ${brand}`;
+  const title = `${productNameContainsCode(name, p.code) ? name : p.code + ' ' + name} | ${brand}`;
+  const savedTitle = tidy(p[fa ? 'metaTitleFa' : 'metaTitleEn']);
   const dimensions = [p.d, p.D, p.B].every((v) => Number.isFinite(v) && v > 0)
     ? `${p.d} × ${p.D} × ${p.B} ${fa ? 'میلی‌متر' : 'mm'}`
     : '';
@@ -115,7 +118,8 @@ export function productSeo(p: BearingProduct, fa: boolean) {
     ? `${name}${dimensions ? '؛ ابعاد ' + dimensions : ''}. مشخصات فنی، مستندات موجود و نمایش محصول در کاتالوگ پولاد چرخش آرین تک.`
     : `${name}${dimensions ? ', ' + dimensions : ''}. Explore technical specifications, available documents and product views in the Polad Charkhesh Arian Tak catalog.`;
   return {
-    title: tidy(p[fa ? 'metaTitleFa' : 'metaTitleEn']) || title,
+    // Refresh only an exact old generated title; keep every custom override.
+    title: savedTitle && savedTitle !== legacyTitle ? savedTitle : title,
     description:
       tidy(p[fa ? 'metaDescriptionFa' : 'metaDescriptionEn']) || description,
   };

@@ -9,6 +9,10 @@ export interface WebsiteStatistics {
   daily: { day: string; views: number }[];
   domains: { domain: string; views: number }[];
   topPages: { path: string; views: number }[];
+  contactActions?: {
+    startedAt: string;
+    channels: { channel: 'phone' | 'email' | 'inquiry'; last7Days: number; last30Days: number }[];
+  };
 }
 
 export interface ServerMetrics {

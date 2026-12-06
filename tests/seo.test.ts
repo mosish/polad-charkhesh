@@ -8,7 +8,10 @@ import {
   metadataHead,
   jsonForHtml,
   languageFor,
+  productSeo,
 } from '../domain/seo';
+import { productHeading } from '../domain/product-presentation';
+import { productEnquiry } from '../domain/product-enquiry';
 import { initialPublicHtml } from '../api/seo-html';
 import { bearingProducts } from '../domain/catalog';
 import { COMPANY_INFO, upgradeCompanyGeography } from '../domain/company';
@@ -29,6 +32,51 @@ const content = {
   engineering: { titleEn: 'Make the numbers work' },
   contact: { titleEn: 'Contact the team' },
 };
+
+void test('legacy annotated designations appear once without changing identity or owner metadata', () => {
+  const examples = [
+    { code: '1309 EKTN9 (Self-Aligning Tapered Bore)', nameEn: 'Self-Aligning Ball Bearing 1309 EKTN9', nameFa: 'بلبرینگ خودتنظیم کونیک 1309 EKTN9', designation: '1309 EKTN9' },
+    { code: 'INA NK 25/20 Heavy Needle Roller', nameEn: 'INA NK 25/20 Heavy-Duty Needle Roller Bearing', nameFa: 'رولبرینگ سوزنی سنگین بدون رینگ داخلی INA NK 25/20', designation: 'INA NK 25/20' },
+    { code: '23228 CC/W33 (Heavy Mining SAG Mill)', nameEn: 'Heavy Mining SAG Mill Spherical Bearing 23228 CC/W33', nameFa: 'رولبرینگ بشکه‌ای سنگین آسیاب معدن 23228 CC/W33', designation: '23228 CC/W33' },
+  ];
+  for (const example of examples) {
+    const item = { ...p, ...example, brands: [], technicalSources: [] };
+    const before = JSON.stringify(item);
+    for (const fa of [false, true]) {
+      const name = item[fa ? 'nameFa' : 'nameEn'];
+      const oldTitle = `${item.code} ${name} | ${fa ? 'پولاد چرخش آرین تک' : 'Polad Charkhesh Arian Tak'}`;
+      const saved = { ...item, [fa ? 'metaTitleFa' : 'metaTitleEn']: oldTitle };
+      const result = productSeo(saved, fa);
+      assert.equal(result.title, `${name} | ${fa ? 'پولاد چرخش آرین تک' : 'Polad Charkhesh Arian Tak'}`);
+      assert.equal(productHeading(item, fa), name);
+      assert.equal(result.title.split(example.designation).length - 1, 1);
+      const custom = { ...saved, [fa ? 'metaTitleFa' : 'metaTitleEn']: 'Owner title · کد اختصاصی' };
+      assert.equal(productSeo(custom, fa).title, 'Owner title · کد اختصاصی');
+      const graph = metadataFor('/product/' + item.slug, fa, seoDefaults, COMPANY_INFO, item).structuredData['@graph'];
+      assert.equal(graph.find(node => node['@type'] === 'Thing')?.identifier, item.code);
+    }
+    assert.equal(JSON.stringify(item), before);
+  }
+  for (const code of ['6205-2RS1/C3', 'constructor']) {
+    const suffix = { ...p, code, nameEn: '6205 bearing', brands: [], technicalSources: [] };
+    assert.ok(productHeading(suffix, false).includes(code));
+    assert.ok(productSeo({ ...suffix, metaTitleEn: '' }, false).title.includes(code));
+  }
+});
+
+void test('initial product guidance distinguishes assembly dimensions and family-only sources', () => {
+  for (const fa of [false, true]) {
+    const product = { ...p, schematicType: 'tapered' as const, technicalSources: [{ manufacturer: 'Reference maker', sourceType: 'official_catalog' as const, url: 'https://example.org/catalog.pdf', reference: 'Family reference only', verifiedAt: '2026-12-06' }] };
+    const before = JSON.stringify(product);
+    const guide = productEnquiry(product, fa);
+    const html = initialPublicHtml('/product/' + product.slug, fa, { products: [product], company: COMPANY_INFO, content, seo: seoDefaults, hostname: 'poladcharkhesh.ir' }, false, product);
+    assert.ok(guide.steps[1].includes('T'));
+    assert.ok(html.includes(guide.title));
+    assert.ok(html.includes(guide.sourceNote));
+    assert.ok(html.includes('https://poladcharkhesh.' + (fa ? 'ir' : 'com') + '/#contact'));
+    assert.equal(JSON.stringify(product), before);
+  }
+});
 
 void test('reported technical catalog pages retain identity and breadcrumbs without ineligible Product snippets in either language', () => {
   for (const slug of ['51210', 'skf-6206-2rz']) {

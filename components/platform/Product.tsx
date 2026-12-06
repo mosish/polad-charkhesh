@@ -23,6 +23,7 @@ import ProductSpecificationTable from './ProductSpecificationTable';
 import { productHeading } from '../../domain/product-presentation';
 import { hubPath, productHub } from '../../domain/catalog-hubs';
 import TechnicalText from './TechnicalText';
+import ProductEnquiry from './ProductEnquiry';
 const BearingScene = lazy(() => import('./HeroBearingScene'));
 const schematicLabels: Record<string, readonly [string, string]> = {
   'deep-groove': ['Deep groove', 'شیار عمیق'],
@@ -44,12 +45,12 @@ function typeLabel(type: string, t: (en: string, fa: string) => string) {
 function ProductCallOptions({ p, company }: { p: BearingProduct; company: CompanyContactInfo }) {
   const { fa, t } = usePlatform();
   return <>
-    <a className="button primary" href={company.primaryPhoneTel} aria-label={t(`Call mobile about ${p.code}`, `تماس با موبایل درباره ${p.code}`)}>
+    <a className="button primary" data-contact-path={'/product/' + encodeURIComponent(p.slug || p.id)} href={company.primaryPhoneTel} aria-label={t(`Call mobile about ${p.code}`, `تماس با موبایل درباره ${p.code}`)}>
       <Phone size={16} />
       {t('Call mobile', 'تماس با موبایل')}
       <span dir="ltr">{company[fa ? 'primaryPhoneDisplayFa' : 'primaryPhoneDisplayEn']}</span>
     </a>
-    <a className="button" href={company.landlinePhoneTel} aria-label={t(`Call office about ${p.code}`, `تماس با دفتر درباره ${p.code}`)}>
+    <a className="button" data-contact-path={'/product/' + encodeURIComponent(p.slug || p.id)} href={company.landlinePhoneTel} aria-label={t(`Call office about ${p.code}`, `تماس با دفتر درباره ${p.code}`)}>
       <Phone size={16} />
       {t('Call office', 'تماس با دفتر')}
       <span dir="ltr">{company[fa ? 'landlinePhoneDisplayFa' : 'landlinePhoneDisplayEn']}</span>
@@ -259,6 +260,7 @@ export function TechnicalContent({
         </div>
       </div>
       {full&&<section id="product-explorer" className="product-explorer"><button className="button" aria-expanded={view} onClick={()=>{ setStartExploded(false); setView(!view); }}>{view?t('Close geometry view','بستن نمای هندسی'):t('Explore product geometry','بررسی هندسه محصول')}</button>{view&&<BearingViewer key={`${startExploded?'exploded':'assembled'}-${viewerReset}`} p={p} rpm={rpm} onRpmChange={setRpm} initialExploded={startExploded}/>}</section>}
+      {full && <ProductEnquiry product={p} />}
       <ManufacturerLibrary brands={p.brands}/>
       <section className="product-documents"><h3>{t('Product documents','اسناد محصول')}</h3>{p.pdfUrl?<a className="button" href={p.pdfUrl} target="_blank" rel="noreferrer">{t('Open attached product PDF','باز کردن PDF محصول')} ↗</a>:<p className="muted">{t('No manufacturer PDF attached yet. The generated datasheet summarizes this catalog record.','هنوز PDF سازنده پیوست نشده است. دیتاشیت تولیدشده خلاصه اطلاعات این رکورد است.')}</p>}</section>
       <div className="source-note">
