@@ -12,7 +12,7 @@ Those five product pages receive bilingual reading notes based on their existing
 
 Three fresh public cold-cache navigation traces before this package, at 390 × 844 / DPR 3, Slow 4G and 4× CPU slowdown: LCP 2,943 / 2,970 / 3,037 ms, median 2,970 ms, CLS 0. The LCP was H1 text; render delay dominated. These are lab observations, not field Core Web Vitals or rank changes.
 
-Build-time Brotli and gzip files are generated for flat JS/CSS assets. The server negotiates acceptable encodings and quality weights, retains correct MIME and immutable caching, varies on Accept-Encoding, and keeps normal identity delivery. Public runtime files, uploads, private APIs and HTML are outside this middleware. Compression work occurs at build time. Administration theme CSS loads with the administration module; the heading's bold font replaces the medium-font preload.
+Build-time Brotli and gzip files are generated for flat JS/CSS assets. The server negotiates acceptable encodings and quality weights, retains correct MIME and immutable caching, varies on Accept-Encoding, and keeps normal identity delivery. Public runtime files, uploads, private APIs and HTML are outside this middleware. Compression work occurs at build time. Administration theme CSS loads with the administration module; the existing font preloads are retained after live testing of a bold-font preload showed a regression.
 
 The new main CSS is 165,678 bytes uncompressed, 30,274 gzip and 25,652 Brotli. Post-release measurements are required before claiming a live timing improvement.
 
