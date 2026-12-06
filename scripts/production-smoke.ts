@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import net from 'node:net';
 import { auditPublishedSeo } from '../lib/seo-audit';
 import {referenceMedia} from '../lib/reference-media';
@@ -149,7 +149,9 @@ try {
   assert.ok(Object.keys(embedded.localizedCopy).length > 400);
   assert.ok(home.headers['strict-transport-security'], 'HSTS header');
   assert.ok(home.headers['content-security-policy'], 'Content security policy');
-  assert.match(String(home.headers['content-security-policy']), /script-src 'self';/);
+  assert.match(String(home.headers['content-security-policy']), /script-src 'self' 'sha256-[A-Za-z0-9+/=]+';/);
+  const inlineTheme = home.body.match(/<script>([\s\S]*?)<\/script>/)![1];
+  assert.ok(String(home.headers['content-security-policy']).includes("'sha256-" + createHash('sha256').update(inlineTheme).digest('base64') + "'"), 'CSP authorizes only the exact inline bootstrap bytes');
   assert.ok(!String(home.headers['content-security-policy']).includes(' ws:'), 'Production does not allow WebSocket connections to arbitrary hosts');
 
   const persian = await request('/', 'poladcharkhesh.ir');
