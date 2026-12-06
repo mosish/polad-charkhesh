@@ -1,6 +1,6 @@
 # Catalog search labels and technical contact measurement
 
-Status: implemented and verified locally on a separate branch from main. Not deployed. The independent catalog-content branch and live catalog records were not modified.
+Status: **deployed on both domains on 6 December 2026** through the separate catalog-preserving integration release `80826e99045a72cb832889f442a7c5bfb3ab1787`. The original focused branch started from main. The independent catalog-content branch and live catalog records were not modified. See [deployment verification](SEO_DEPLOYMENT_2026-12-06.md).
 
 ## Search labels
 
@@ -36,7 +36,7 @@ Direct URL Inspection superseded stale aggregate-report examples:
 | .com | ntn-na4928 | Indexed |
 | .com | timken-6215 | Indexed |
 
-All nine product paths returned HTTP 200 on both public domains. Source links and bilingual descriptions exist. `ntn-21320kd1` and `23228-cc-w33` have no attached manufacturer PDF. The latter's linked source is explicitly a family reference; an exact model/manufacturer document remains a content-review task. None of the eight indexed results can be attributed to this unreleased code change.
+All nine product paths returned HTTP 200 on both public domains. Source links and bilingual descriptions exist. `ntn-21320kd1` and `23228-cc-w33` have no attached manufacturer PDF. The latter's linked source is explicitly a family reference; an exact model/manufacturer document remains a content-review task. The eight indexed results were observed before deployment and cannot be attributed to this code change.
 
 ## Mobile performance baseline
 
@@ -58,8 +58,8 @@ Median LCP: **3,202 ms**. The LCP element was the H1 text. The initial document 
 - Public snapshot audit: 500 products / 507 routes / 1,014 language variants / zero issues.
 - Browser: Persian INA NK 25/20 and 23228 CC/W33 at 390 px, English 1309 EKTN9 at 1,440 px, corrected head/H1, source note, product attribution and enquiry-form navigation. No horizontal overflow observed on these sampled pages.
 - The first local advisory lookup failed because the registry could not be resolved. GitHub run `47629843968` subsequently identified three advisories in the existing lockfile: DOMPurify below 3.5.0 and optional Terser below 5.51.3. The existing scoped override now selects DOMPurify 3.5.0; a Vite-scoped override constrains Terser to 5.51.3, and lockfile resolution removes its unused optional installation. The direct application dependencies and build configuration are unchanged. See [DOMPurify advisory](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j) and [Terser advisory](https://github.com/advisories/GHSA-6jpm-p5cq-9q44).
-- After registry access recovered, locked installation, all 184 tests, types, lint, build, bundle budgets and isolated production smoke passed again. `pnpm audit --audit-level=moderate` reported **No known vulnerabilities found**. The updated GitHub workflow must also pass before release.
+- After registry access recovered, locked installation, all 184 tests, types, lint, build, bundle budgets and isolated production smoke passed again. `pnpm audit --audit-level=moderate` reported **No known vulnerabilities found**. All three required GitHub checks passed at `e5e8ea0`. The combined release passed the full checks again on the VPS before activation.
 
 ## Release boundary
 
-Main was `501d6ccee03f5b01e8bfa86c44eba6ff69377b42` when the worktree was created. Work stays on `codex/seo-priority-2026-12-06`, tracked by [PR #23](https://github.com/mosish/polad-charkhesh/pull/23). Production was not changed by the code work. The available SSH keys and the newly authorized password connection were not accepted by the server. No credential is stored in this report or repository. A working authorized deployment connection is required. Before deployment, reconcile the live release with the separate catalog-content work in PR #22 and preserve the existing database and uploads. Do not rerun the fresh-install templates.
+Main was `501d6ccee03f5b01e8bfa86c44eba6ff69377b42` when the focused worktree was created, tracked by [PR #23](https://github.com/mosish/polad-charkhesh/pull/23). Deployment used the separate `codex/seo-catalog-release-2026-12-06` integration with PR #22's catalog work. The working authorized connection was verified, the prior source reconciled, and the existing encrypted backup restored and checked before switching. Existing database records and uploads were preserved. No credential is stored in this report or repository.
