@@ -22,6 +22,7 @@
     "allowArbitraryExtensions": true
   },
   "include": [
+    "app/bootstrap.ts",
     "app/main.tsx",
     "app/Router.tsx",
     "components/platform/**/*.tsx",

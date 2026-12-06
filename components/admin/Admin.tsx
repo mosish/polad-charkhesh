@@ -1,3 +1,4 @@
+import '../../app/admin-themes.css';
 import BrandLogo from '../platform/BrandLogo';
 import { brandDimensions } from '../../lib/brand-assets';
 import type { AuthStatus, MediaRecord, SystemStatus } from '../../domain/api-contracts';

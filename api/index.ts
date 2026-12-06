@@ -4,7 +4,10 @@ import { llmsText } from '../domain/llms';
 import express, { type ErrorRequestHandler } from 'express';
 import cookieParser from 'cookie-parser';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { brotliCompress, constants as zlibConstants } from 'node:zlib';
+import { promisify } from 'node:util';
 import { auth } from './auth';
 import { products } from './products';
 import { content } from './content';
@@ -19,7 +22,9 @@ import { indexingEnabled } from './indexing';
 import { compactPublicContent } from '../lib/public-snapshot';
 import { publicPagePaths } from '../domain/catalog-hubs';
 import { analytics, pruneWebsiteStatistics } from './analytics';
+import { compressedAssets } from './compressed-assets';
 export const app = express();
+const compressPublicHtml = promisify(brotliCompress);
 app.disable('x-powered-by');
 app.set('trust proxy', 'loopback');
 app.use((req, res, next) => {
@@ -124,6 +129,21 @@ app.get('/sitemap.xml', (req, res) => {
       + [['en', false], ['fa', true], ['x-default', false]].map(([lang, persian]) => '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(pageUrl(route, seo, Boolean(persian))) + '"/>').join('') + '</url>').join('') + '</urlset>');
 });
 if (production) {
+  const themeCode = readFileSync(path.resolve('dist/client/theme-init.js'), 'utf8').replace(/\r\n?/g, '\n');
+  if (/<\/script/i.test(themeCode)) throw new Error('Unexpected script closing tag in theme bootstrap.');
+  const themeHash = createHash('sha256').update(themeCode).digest('base64');
+  const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8')
+    .replace('<script src="/theme-init.js"></script>', '<script>' + themeCode + '</script>')
+    .replace('<body>', '<body class="liquid-glass">');
+  // The main search landing page can paint its existing server HTML without
+  // another render-blocking CSS request. Keep the exact built styles and order.
+  const landingTemplate = clientTemplate.replace(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"[^>]*>/g, (_tag, asset: string) => {
+    const css = readFileSync(path.resolve('dist/client', asset.slice(1)), 'utf8');
+    if (/<\/style/i.test(css)) throw new Error('Unexpected style closing tag in built CSS.');
+    return '<style data-landing-styles>' + css + '</style>';
+  });
+  const styleLinks = [...clientTemplate.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"/g)]
+    .map(match => `<${match[1]}>; rel=preload; as=style; crossorigin=anonymous`);
   for(const folder of ['fonts','reference-images/optimized','brand']){
     app.use('/'+folder,express.static(path.resolve('dist/client',folder),{
       setHeaders(res,file){
@@ -133,13 +153,14 @@ if (production) {
   }
   app.use(
     '/assets',
+    compressedAssets(path.resolve('dist/client/assets')),
     express.static(path.resolve('dist/client/assets'), {
       immutable: true,
       maxAge: '1y',
     }),
   );
   app.use(express.static(path.resolve('dist/client'), { index: false }));
-  app.get('/{*path}', (req, res) => {
+  app.get('/{*path}', async (req, res) => {
     const routePath = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
     let productSlug = '';
     if (routePath.startsWith('/product/')) {
@@ -154,7 +175,8 @@ if (production) {
     const seo = setting('seo'), company = setting('company'), content = setting('content'), products = allProducts();
     const data = metadataFor(routePath, fa, seo, company, p ?? undefined, content, products, req.url.split('?')[1] || '');
     if (!indexingEnabled) data.robots = 'noindex,nofollow';
-    let html = readFileSync(path.resolve('dist/client/index.html'), 'utf8')
+    const inlineLanding = routePath === '/catalog/ball-bearings' && !data.privatePage && !data.missing;
+    let html = (inlineLanding ? landingTemplate : clientTemplate)
       .replace('<html lang="en">', `<html lang="${fa ? 'fa' : 'en'}" dir="${fa ? 'rtl' : 'ltr'}">`)
       .replace(/<title>.*?<\/title>/s, '')
       .replace(/<meta name="description"[^>]*>/, '')
@@ -163,9 +185,21 @@ if (production) {
     // Published records are preserved; only the copy dictionary is language-scoped.
     // No account, draft, session, archived product or inquiry data is embedded.
     if (!data.privatePage) html = html.replace('</body>', `<script id="public-data" type="application/json">${jsonForHtml({ company, ...compactPublicContent(content, fa), products, seo, fa, indexingEnabled })}</script></body>`);
+    if (!inlineLanding && styleLinks.length) res.set('Link', styleLinks.join(', '));
+    res.set('Content-Security-Policy', String(res.getHeader('Content-Security-Policy')).replace("script-src 'self'", "script-src 'self' 'sha256-" + themeHash + "'"));
     res.set('Cache-Control', data.privatePage ? 'private, no-store' : 'no-cache');
     res.set('X-Robots-Tag', data.robots.startsWith('index,follow') ? 'index, follow' : 'noindex, nofollow');
-    res.status(data.missing ? 404 : 200).send(html);
+    res.vary('Accept-Encoding');
+    // Compress only the freshly generated public response. Never cache or
+    // compress private workspace HTML; gzip/identity remain proxy fallbacks.
+    const bareEncodings = (req.get('Accept-Encoding') || '').toLowerCase().split(',').map(value => value.trim());
+    const htmlEncoding = req.acceptsEncodings(['br', 'gzip', 'identity']);
+    if (!data.privatePage && !data.missing && !htmlEncoding) { res.sendStatus(406); return; }
+    const useBrotli = htmlEncoding === 'br' || (htmlEncoding === 'gzip' && bareEncodings.includes('br') && bareEncodings.includes('gzip'));
+    if (!data.privatePage && !data.missing && useBrotli) {
+      const bytes = await compressPublicHtml(Buffer.from(html), { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } });
+      res.type('html').set('Content-Encoding', 'br').status(200).send(bytes);
+    } else res.status(data.missing ? 404 : 200).send(html);
   });
 }
 const handleError: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
