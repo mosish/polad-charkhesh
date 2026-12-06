@@ -17,6 +17,8 @@ export const ballBearingLearning = {
     dimensions: [['d', 'Bore diameter'], ['D', 'Outside diameter'], ['B', 'Width']],
     questionsTitle: 'Questions about bearing identification',
     questions: [
+      { question: 'Is the company datasheet an original manufacturer publication?', answer: 'The company PDF summarizes the current catalog record. A manufacturer PDF, when attached, is listed separately on the product page. Check its complete designation and the technical-source notes before using it for selection.' },
+      { question: 'What should I prepare before using the engineering tools?', answer: 'Identify the bearing family and obtain the operating load and shaft speed for the actual machine. Keep reference speed and limiting speed separate. If the required operating inputs are unknown, send a technical enquiry before treating a calculated life as an application result.' },
       { question: 'Is the bore diameter enough to identify a bearing?', answer: 'No. Compare the complete designation, manufacturer, outside diameter and width, then the sealing, clearance and other design details in the corresponding documentation. Matching dimensions alone do not confirm interchangeability.' },
       { question: 'Does a suffix mean the same thing for every brand?', answer: 'Do not assume so. Keep the letters and numbers exactly as marked and check the designation guide of the named manufacturer. A shortened catalog search can locate candidates, but it does not confirm the identity of the actual component.' },
     ],
@@ -38,6 +40,8 @@ export const ballBearingLearning = {
     dimensions: [['d', 'قطر داخلی'], ['D', 'قطر خارجی'], ['B', 'عرض']],
     questionsTitle: 'پرسش‌های شناسایی بلبرینگ',
     questions: [
+      { question: 'آیا دیتاشیت شرکت همان کاتالوگ اصلی سازنده است؟', answer: 'PDF شرکت، خلاصهٔ رکورد فعلی کاتالوگ است. PDF سازنده، در صورت پیوست‌شدن، جداگانه در صفحهٔ محصول نمایش داده می‌شود. پیش از استفاده برای انتخاب، کد کامل و یادداشت‌های منشأ اطلاعات فنی را کنترل کنید.' },
+      { question: 'پیش از استفاده از ابزارهای مهندسی چه اطلاعاتی لازم است؟', answer: 'خانوادهٔ بیرینگ و بار کاری و سرعت شفت در دستگاه واقعی را مشخص کنید. سرعت مرجع و سرعت حدی را جدا بخوانید. اگر ورودی‌های کاری لازم مشخص نیستند، پیش از تفسیر عمر محاسبه‌شده به‌عنوان نتیجهٔ کاربرد، استعلام فنی بفرستید.' },
       { question: 'آیا قطر داخلی برای شناسایی بلبرینگ کافی است؟', answer: 'خیر. شماره فنی کامل، نام سازنده، قطر خارجی و عرض را مقایسه کنید؛ سپس آب‌بندی، لقی و جزئیات طرح را در مستندات مربوط بررسی کنید. تطابق ابعاد به‌تنهایی قابلیت جایگزینی را تأیید نمی‌کند.' },
       { question: 'آیا معنی پسوند بلبرینگ در همه برندها یکسان است؟', answer: 'چنین فرضی نکنید. حروف و اعداد را دقیقاً مطابق نوشته قطعه حفظ کنید و راهنمای نام‌گذاری همان سازنده را بخوانید. جستجوی کد کوتاه‌شده می‌تواند گزینه‌ها را پیدا کند، اما هویت قطعه واقعی را تأیید نمی‌کند.' },
     ],

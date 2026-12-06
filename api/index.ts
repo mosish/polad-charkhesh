@@ -19,6 +19,7 @@ import { indexingEnabled } from './indexing';
 import { compactPublicContent } from '../lib/public-snapshot';
 import { publicPagePaths } from '../domain/catalog-hubs';
 import { analytics, pruneWebsiteStatistics } from './analytics';
+import { compressedAssets } from './compressed-assets';
 export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 'loopback');
@@ -133,6 +134,7 @@ if (production) {
   }
   app.use(
     '/assets',
+    compressedAssets(path.resolve('dist/client/assets')),
     express.static(path.resolve('dist/client/assets'), {
       immutable: true,
       maxAge: '1y',

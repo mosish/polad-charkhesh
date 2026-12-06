@@ -109,6 +109,7 @@ export function initialPublicHtml(
     if (p.pdfUrl)
       body += `<a href="${publicUrl(p.pdfUrl)}">${t('Manufacturer PDF', 'PDF سازنده')}</a>`;
     const enquiry = productEnquiry(p, fa);
+    if (enquiry.readingNote) body += `<section><h2>${e(enquiry.readingTitle)}</h2><p>${e(enquiry.readingNote)}</p></section>`;
     body += `<section class="product-enquiry-guide"><h2>${e(enquiry.title)}</h2><ul>${enquiry.steps.map(step => `<li>${e(step)}</li>`).join('')}</ul><p>${e(enquiry.sourceNote)}</p><a class="button" href="${href('/#contact')}">${e(enquiry.contact)}</a></section>`;
     body +=
       `<h2>${t('Related components', 'قطعات مرتبط')}</h2>` +

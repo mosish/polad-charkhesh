@@ -22,6 +22,14 @@ import { auditPublishedSeo } from '../lib/seo-audit';
 import { publicHref } from '../lib/public-links';
 import { catalogHubs, hubPath } from '../domain/catalog-hubs';
 const p = bearingProducts[0];
+void test('specific reading notes require the original identity and a linked recorded review', () => {
+  const item = { ...p, slug: 'ntn-7207', code: '7207', technicalSources: [{ manufacturer: 'NTN', sourceType: 'official_product_table' as const, reference: 'NTN Europe E-Shop: NTN 7207; exact product-definition and performance table', url: 'https://eshop.ntn-snr.com/en/product/7207-NTN/7207', verifiedAt: '2026-11-29' }] };
+  assert.match(productEnquiry(item, false).readingNote!, /exact NTN 7207/);
+  assert.match(productEnquiry(item, true).readingNote!, /NTN 7207/);
+  assert.equal(productEnquiry({ ...item, code: '7207B' }, false).readingNote, undefined);
+  assert.equal(productEnquiry({ ...item, technicalSources: [] }, false).readingNote, undefined);
+  assert.equal(productEnquiry({ ...item, technicalSources: [{ ...item.technicalSources[0], url: undefined }] }, false).readingNote, undefined);
+});
 const content = {
   ...siteExtras,
   hero: {

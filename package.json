@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "tsx scripts/dev.ts",
-    "build": "vite build --config vite.vps.config.ts && esbuild api/index.ts api/media-worker.ts --bundle --platform=node --format=esm --packages=external --outdir=dist/server",
+    "build": "vite build --config vite.vps.config.ts && esbuild api/index.ts api/media-worker.ts --bundle --platform=node --format=esm --packages=external --outdir=dist/server && node scripts/compress-assets.mjs",
     "start": "node dist/server/index.js",
     "lint": "oxlint --tsconfig tsconfig.platform.json",
     "format": "oxfmt",
