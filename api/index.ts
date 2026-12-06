@@ -126,6 +126,13 @@ app.get('/sitemap.xml', (req, res) => {
 });
 if (production) {
   const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8');
+  // The main search landing page can paint its existing server HTML without
+  // another render-blocking CSS request. Keep the exact built styles and order.
+  const landingTemplate = clientTemplate.replace(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"[^>]*>/g, (_tag, asset: string) => {
+    const css = readFileSync(path.resolve('dist/client', asset.slice(1)), 'utf8');
+    if (/<\/style/i.test(css)) throw new Error('Unexpected style closing tag in built CSS.');
+    return '<style data-landing-styles>' + css + '</style>';
+  });
   const styleLinks = [...clientTemplate.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"/g)]
     .map(match => `<${match[1]}>; rel=preload; as=style; crossorigin=anonymous`);
   for(const folder of ['fonts','reference-images/optimized','brand']){
@@ -159,7 +166,8 @@ if (production) {
     const seo = setting('seo'), company = setting('company'), content = setting('content'), products = allProducts();
     const data = metadataFor(routePath, fa, seo, company, p ?? undefined, content, products, req.url.split('?')[1] || '');
     if (!indexingEnabled) data.robots = 'noindex,nofollow';
-    let html = clientTemplate
+    const inlineLanding = routePath === '/catalog/ball-bearings' && !data.privatePage && !data.missing;
+    let html = (inlineLanding ? landingTemplate : clientTemplate)
       .replace('<html lang="en">', `<html lang="${fa ? 'fa' : 'en'}" dir="${fa ? 'rtl' : 'ltr'}">`)
       .replace(/<title>.*?<\/title>/s, '')
       .replace(/<meta name="description"[^>]*>/, '')
@@ -168,7 +176,7 @@ if (production) {
     // Published records are preserved; only the copy dictionary is language-scoped.
     // No account, draft, session, archived product or inquiry data is embedded.
     if (!data.privatePage) html = html.replace('</body>', `<script id="public-data" type="application/json">${jsonForHtml({ company, ...compactPublicContent(content, fa), products, seo, fa, indexingEnabled })}</script></body>`);
-    if (styleLinks.length) res.set('Link', styleLinks.join(', '));
+    if (!inlineLanding && styleLinks.length) res.set('Link', styleLinks.join(', '));
     res.set('Cache-Control', data.privatePage ? 'private, no-store' : 'no-cache');
     res.set('X-Robots-Tag', data.robots.startsWith('index,follow') ? 'index, follow' : 'noindex, nofollow');
     res.status(data.missing ? 404 : 200).send(html);
