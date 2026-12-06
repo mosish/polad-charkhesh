@@ -130,7 +130,8 @@ if (production) {
   if (/<\/script/i.test(themeCode)) throw new Error('Unexpected script closing tag in theme bootstrap.');
   const themeHash = createHash('sha256').update(themeCode).digest('base64');
   const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8')
-    .replace('<script src="/theme-init.js"></script>', '<script>' + themeCode + '</script>');
+    .replace('<script src="/theme-init.js"></script>', '<script>' + themeCode + '</script>')
+    .replace('<body>', '<body class="liquid-glass">');
   // The main search landing page can paint its existing server HTML without
   // another render-blocking CSS request. Keep the exact built styles and order.
   const landingTemplate = clientTemplate.replace(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"[^>]*>/g, (_tag, asset: string) => {

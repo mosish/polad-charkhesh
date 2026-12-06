@@ -187,6 +187,7 @@ try {
   for (const host of ['poladcharkhesh.ir', 'poladcharkhesh.com']) {
     const landing = await request('/catalog/ball-bearings', host);
     assert.equal(landing.status, 200);
+    assert.match(landing.body, /<body class="liquid-glass">/, 'Initial HTML already uses the application appearance');
     assert.doesNotMatch(landing.body, /<script[^>]*src="\/theme-init\.js"/, 'Theme bootstrap needs no blocking network request');
     assert.match(String(landing.headers['content-security-policy']), /script-src 'self' 'sha256-[A-Za-z0-9+/=]+'/);
     const styles = landing.body.match(/<style data-landing-styles>([\s\S]*?)<\/style>/);
