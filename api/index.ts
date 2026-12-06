@@ -4,6 +4,7 @@ import { llmsText } from '../domain/llms';
 import express, { type ErrorRequestHandler } from 'express';
 import cookieParser from 'cookie-parser';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { auth } from './auth';
 import { products } from './products';
@@ -125,7 +126,11 @@ app.get('/sitemap.xml', (req, res) => {
       + [['en', false], ['fa', true], ['x-default', false]].map(([lang, persian]) => '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(pageUrl(route, seo, Boolean(persian))) + '"/>').join('') + '</url>').join('') + '</urlset>');
 });
 if (production) {
-  const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8');
+  const themeCode = readFileSync(path.resolve('dist/client/theme-init.js'), 'utf8').replace(/\r\n?/g, '\n');
+  if (/<\/script/i.test(themeCode)) throw new Error('Unexpected script closing tag in theme bootstrap.');
+  const themeHash = createHash('sha256').update(themeCode).digest('base64');
+  const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8')
+    .replace('<script src="/theme-init.js"></script>', '<script>' + themeCode + '</script>');
   // The main search landing page can paint its existing server HTML without
   // another render-blocking CSS request. Keep the exact built styles and order.
   const landingTemplate = clientTemplate.replace(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"[^>]*>/g, (_tag, asset: string) => {
@@ -177,6 +182,7 @@ if (production) {
     // No account, draft, session, archived product or inquiry data is embedded.
     if (!data.privatePage) html = html.replace('</body>', `<script id="public-data" type="application/json">${jsonForHtml({ company, ...compactPublicContent(content, fa), products, seo, fa, indexingEnabled })}</script></body>`);
     if (!inlineLanding && styleLinks.length) res.set('Link', styleLinks.join(', '));
+    res.set('Content-Security-Policy', String(res.getHeader('Content-Security-Policy')).replace("script-src 'self'", "script-src 'self' 'sha256-" + themeHash + "'"));
     res.set('Cache-Control', data.privatePage ? 'private, no-store' : 'no-cache');
     res.set('X-Robots-Tag', data.robots.startsWith('index,follow') ? 'index, follow' : 'noindex, nofollow');
     res.status(data.missing ? 404 : 200).send(html);
