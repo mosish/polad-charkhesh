@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { randomBytes, createHash } from 'node:crypto';
 import net from 'node:net';
+import { brotliDecompressSync } from 'node:zlib';
 import { auditPublishedSeo } from '../lib/seo-audit';
 import {referenceMedia} from '../lib/reference-media';
 import sharp from 'sharp';
@@ -56,7 +57,7 @@ for (const stream of [child.stdout, child.stderr]) {
   });
 }
 
-function request(route: string, host = 'poladcharkhesh.com', options: { method?: string; body?: unknown; cookie?: string } = {}) {
+function request(route: string, host = 'poladcharkhesh.com', options: { method?: string; body?: unknown; cookie?: string; encoding?: string } = {}) {
   return new Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }>((resolve, reject) => {
     const body = options.body === undefined ? undefined : JSON.stringify(options.body);
     const req = http.request(
@@ -67,6 +68,7 @@ function request(route: string, host = 'poladcharkhesh.com', options: { method?:
           'X-Forwarded-Proto': 'https',
           ...(body === undefined ? {} : { Origin: 'https://' + host, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }),
           ...(options.cookie ? { Cookie: options.cookie } : {}),
+          ...(options.encoding ? { 'Accept-Encoding': options.encoding } : {}),
         },
       },
       (res) => {
@@ -75,7 +77,7 @@ function request(route: string, host = 'poladcharkhesh.com', options: { method?:
         res.on('end', () => resolve({
           status: res.statusCode || 0,
           headers: res.headers,
-          body: Buffer.concat(chunks).toString('utf8'),
+          body: (res.headers['content-encoding'] === 'br' ? brotliDecompressSync(Buffer.concat(chunks)) : Buffer.concat(chunks)).toString('utf8'),
         }));
       },
     );
@@ -189,6 +191,14 @@ try {
   for (const host of ['poladcharkhesh.ir', 'poladcharkhesh.com']) {
     const landing = await request('/catalog/ball-bearings', host);
     assert.equal(landing.status, 200);
+    const compressedLanding = await request('/catalog/ball-bearings', host, { encoding: 'gzip, deflate, br' });
+    assert.equal(compressedLanding.headers['content-encoding'], 'br');
+    assert.equal(compressedLanding.body, landing.body, 'Brotli preserves every byte of the public HTML');
+    assert.match(String(compressedLanding.headers.vary), /Accept-Encoding/);
+    assert.equal((await request('/catalog/ball-bearings', host, { encoding: 'br;q=0,gzip;q=1' })).headers['content-encoding'], undefined);
+    assert.equal((await request('/catalog/ball-bearings', host, { encoding: 'br;q=0.1,gzip;q=1' })).headers['content-encoding'], undefined);
+    assert.equal((await request('/catalog/ball-bearings', host, { encoding: 'br;q=0,gzip;q=0,identity;q=0' })).status, 406);
+    assert.equal((await request('/admin', host, { encoding: 'br' })).headers['content-encoding'], undefined);
     assert.match(landing.body, /<body class="liquid-glass">/, 'Initial HTML already uses the application appearance');
     assert.doesNotMatch(landing.body, /<script[^>]*src="\/theme-init\.js"/, 'Theme bootstrap needs no blocking network request');
     assert.match(String(landing.headers['content-security-policy']), /script-src 'self' 'sha256-[A-Za-z0-9+/=]+'/);

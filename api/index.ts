@@ -6,6 +6,8 @@ import cookieParser from 'cookie-parser';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { brotliCompress, constants as zlibConstants } from 'node:zlib';
+import { promisify } from 'node:util';
 import { auth } from './auth';
 import { products } from './products';
 import { content } from './content';
@@ -22,6 +24,7 @@ import { publicPagePaths } from '../domain/catalog-hubs';
 import { analytics, pruneWebsiteStatistics } from './analytics';
 import { compressedAssets } from './compressed-assets';
 export const app = express();
+const compressPublicHtml = promisify(brotliCompress);
 app.disable('x-powered-by');
 app.set('trust proxy', 'loopback');
 app.use((req, res, next) => {
@@ -157,7 +160,7 @@ if (production) {
     }),
   );
   app.use(express.static(path.resolve('dist/client'), { index: false }));
-  app.get('/{*path}', (req, res) => {
+  app.get('/{*path}', async (req, res) => {
     const routePath = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
     let productSlug = '';
     if (routePath.startsWith('/product/')) {
@@ -186,7 +189,17 @@ if (production) {
     res.set('Content-Security-Policy', String(res.getHeader('Content-Security-Policy')).replace("script-src 'self'", "script-src 'self' 'sha256-" + themeHash + "'"));
     res.set('Cache-Control', data.privatePage ? 'private, no-store' : 'no-cache');
     res.set('X-Robots-Tag', data.robots.startsWith('index,follow') ? 'index, follow' : 'noindex, nofollow');
-    res.status(data.missing ? 404 : 200).send(html);
+    res.vary('Accept-Encoding');
+    // Compress only the freshly generated public response. Never cache or
+    // compress private workspace HTML; gzip/identity remain proxy fallbacks.
+    const bareEncodings = (req.get('Accept-Encoding') || '').toLowerCase().split(',').map(value => value.trim());
+    const htmlEncoding = req.acceptsEncodings(['br', 'gzip', 'identity']);
+    if (!data.privatePage && !data.missing && !htmlEncoding) { res.sendStatus(406); return; }
+    const useBrotli = htmlEncoding === 'br' || (htmlEncoding === 'gzip' && bareEncodings.includes('br') && bareEncodings.includes('gzip'));
+    if (!data.privatePage && !data.missing && useBrotli) {
+      const bytes = await compressPublicHtml(Buffer.from(html), { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } });
+      res.type('html').set('Content-Encoding', 'br').status(200).send(bytes);
+    } else res.status(data.missing ? 404 : 200).send(html);
   });
 }
 const handleError: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
