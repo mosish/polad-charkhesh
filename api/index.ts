@@ -127,7 +127,7 @@ app.get('/sitemap.xml', (req, res) => {
 if (production) {
   const clientTemplate = readFileSync(path.resolve('dist/client/index.html'), 'utf8');
   const styleLinks = [...clientTemplate.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[A-Za-z0-9_.-]+\.css)"/g)]
-    .map(match => `<${match[1]}>; rel=preload; as=style`);
+    .map(match => `<${match[1]}>; rel=preload; as=style; crossorigin=anonymous`);
   for(const folder of ['fonts','reference-images/optimized','brand']){
     app.use('/'+folder,express.static(path.resolve('dist/client',folder),{
       setHeaders(res,file){
