@@ -8,7 +8,7 @@ import { relatedComponents } from '../lib/catalog-quality';
 import { breadcrumbsFor } from '../domain/breadcrumbs';
 import {referenceMedia} from '../lib/reference-media';
 import { catalogHubs, catalogHubForPath, hubPath, productBelongsToHub, productHub } from '../domain/catalog-hubs';
-import { productHeading, productSpecifications } from '../domain/product-presentation';
+import { companyDatasheetPath, productHeading, productSpecifications } from '../domain/product-presentation';
 import { catalogHubGuides } from '../domain/catalog-hub-guides';
 import { ballBearingExamples, ballBearingIntro } from '../domain/ball-bearing-navigation';
 import { ballBearingLearning } from '../domain/ball-bearing-learning';
@@ -105,8 +105,9 @@ export function initialPublicHtml(
           )
           .join('') +
         '</ul>';
+    body += `<h2>${t('Product documents', 'مستندات محصول')}</h2><a href="${publicUrl(companyDatasheetPath(p))}">${t('Company datasheet (PDF)', 'دیتاشیت شرکت (PDF)')}</a>`;
     if (p.pdfUrl)
-      body += `<h2>${t('Product documents', 'مستندات محصول')}</h2><a href="${publicUrl(p.pdfUrl)}">${e(p.code)} PDF</a>`;
+      body += `<a href="${publicUrl(p.pdfUrl)}">${t('Manufacturer PDF', 'PDF سازنده')}</a>`;
     const enquiry = productEnquiry(p, fa);
     body += `<section class="product-enquiry-guide"><h2>${e(enquiry.title)}</h2><ul>${enquiry.steps.map(step => `<li>${e(step)}</li>`).join('')}</ul><p>${e(enquiry.sourceNote)}</p><a class="button" href="${href('/#contact')}">${e(enquiry.contact)}</a></section>`;
     body +=
