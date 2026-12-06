@@ -184,6 +184,15 @@ try {
   assert.equal(catalog.status, 200, 'Public product API');
   const products = JSON.parse(catalog.body).products;
   assert.ok(products.length >= 110, 'Expanded product catalog');
+  for (const host of ['poladcharkhesh.ir', 'poladcharkhesh.com']) {
+    const landing = await request('/catalog/ball-bearings', host);
+    assert.equal(landing.status, 200);
+    const styles = landing.body.match(/<style data-landing-styles>([\s\S]*?)<\/style>/);
+    assert.ok(styles && styles[1].length > 1000, 'Landing includes the built appearance rules');
+    assert.doesNotMatch(landing.body, /<link[^>]*rel="stylesheet"/, 'No additional render-blocking CSS on the landing page');
+    assert.equal(landing.headers.link, undefined, 'Inline landing does not preload another CSS copy');
+    assert.match(String((await request('/', host)).headers.link), /as=style; crossorigin=anonymous/, 'Other pages preload CSS with matching credentials');
+  }
   const product = await request('/product/' + encodeURIComponent(products[0].slug));
   assert.equal(product.status, 200, 'Product page');
   const productGraph = JSON.parse(product.body.match(/id="site-structured-data" type="application\/ld\+json">(.*?)<\/script>/s)![1])['@graph'];
