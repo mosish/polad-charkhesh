@@ -274,6 +274,15 @@ try {
   assert.match(seoProduct.body, /name="description" content="Owner SEO description for smoke test"/);
   assert.match(seoProduct.body, /Production smoke product description/);
   assert.match(seoProduct.body, /Technical specifications/);
+  const datasheetPath = '/api/products/' + encodeURIComponent(editedProduct.slug) + '/datasheet.pdf';
+  assert.ok(seoProduct.body.includes(datasheetPath), 'Company PDF is linked from the product page');
+  for (const host of ['poladcharkhesh.com', 'poladcharkhesh.ir']) {
+    const pdf = await request(datasheetPath, host);
+    assert.equal(pdf.status, 200);
+    assert.match(pdf.headers['content-type'] || '', /^application\/pdf\b/);
+    assert.match(pdf.headers['content-disposition'] || '', /attachment;.*-polad-datasheet\.pdf/);
+    assert.match(pdf.body, /^%PDF-/);
+  }
   assert.equal((seoProduct.body.match(/type="application\/ld\+json"/g) || []).length, 1, 'One structured data graph');
   assert.equal(JSON.parse(seoProduct.body.match(/id="public-data" type="application\/json">(.*?)<\/script>/s)![1]).products.length, products.length);
   assert.match((await request('/')).body, /Production smoke title/);
@@ -292,6 +301,7 @@ try {
   assert.equal((await request('/product/%E0%A4%A')).status, 400, 'Malformed URL encoding is rejected by Express without a server error');
   await request('/api/products/' + encodeURIComponent(editedProduct.id) + '/archive', 'poladcharkhesh.com', { method: 'PATCH', body: {}, cookie: sessionCookie });
   assert.equal((await request('/product/' + editedProduct.slug)).status, 404, 'Archived product is not indexable');
+  assert.equal((await request(datasheetPath)).status, 404, 'Archived product PDF is private');
   assert.ok(!(await request('/sitemap.xml')).body.includes('/product/' + editedProduct.slug + '<'), 'Archive removes sitemap entry');
   await request('/api/products/' + encodeURIComponent(editedProduct.id) + '/archive', 'poladcharkhesh.com', { method: 'PATCH', body: {}, cookie: sessionCookie });
 

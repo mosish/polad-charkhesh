@@ -3,7 +3,8 @@ import { readProductRecord } from './product-record';
 import { Router } from 'express';
 import crypto from 'node:crypto';
 import type { BearingProduct } from '../domain/product';
-import { allProducts, product, putProduct, db, audit, transaction } from './database';
+import { allProducts, product, putProduct, db, audit, transaction, setting } from './database';
+import { buildDatasheet } from '../lib/pdf';
 import { planCatalogImport } from './catalog-import';
 import { planCatalogReviewPatch } from './catalog-review-patch';
 import { authenticated, superadmin, getUser } from './security';
@@ -75,6 +76,15 @@ products.get('/', (req, res) => {
     req.query.includeArchived === 'true' && !!getUser(req),
   );
   res.json({ products: ps, count: ps.length });
+});
+products.get('/:id/datasheet.pdf', (req, res) => {
+  const p = product(req.params.id);
+  if (!p || p.isArchived) return res.status(404).json({ error: 'Product not found.' });
+  const filename = (p.slug || p.id).replace(/[^a-z0-9-]/gi, '-');
+  const document = buildDatasheet(p, setting('company'));
+  res.set('Cache-Control', 'no-cache');
+  res.attachment(`${filename}-polad-datasheet.pdf`);
+  return res.send(Buffer.from(document.output('arraybuffer')));
 });
 products.get('/:id', (req, res) => {
   const p = product(String(req.params.id));

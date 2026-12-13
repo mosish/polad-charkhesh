@@ -1,5 +1,17 @@
 import type { BearingProduct } from './product';
 
+export const companyDatasheetPath = (product: BearingProduct) =>
+  '/api/products/' + encodeURIComponent(product.slug || product.id) + '/datasheet.pdf';
+
+export function productWidthSymbol(product: BearingProduct) {
+  if (product.schematicType === 'tapered' || product.category === 'thrust') return 'T';
+  // Some older needle records lack an exact model drawing. Keep their recorded label.
+  if (product.schematicType === 'needle' && product.technicalSources?.some(source =>
+    source.sourceType === 'official_product_table' && source.reference.includes('C is the third dimension')))
+    return 'C';
+  return 'B';
+}
+
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 /** A sole recorded brand plus a source naming this designation; never infer from media. */
@@ -48,7 +60,7 @@ export function productSpecifications(product: BearingProduct, fa: boolean): Pro
   const rows = product.category === 'lubricant' ? [] : [
     numeric('d', t('Bore diameter d', 'قطر داخلی d'), 'mm'),
     numeric('D', t('Outside diameter D', 'قطر خارجی D'), 'mm'),
-    numeric('B', t('Width B', 'عرض B'), 'mm'),
+    numeric('B', product.category === 'thrust' ? t('Height T', 'ارتفاع T') : t('Width', 'عرض') + ' ' + productWidthSymbol(product), 'mm'),
     numeric('crKn', t('Dynamic load rating C', 'ظرفیت بار دینامیکی C'), 'kN'),
     numeric('corKn', t('Static load rating C₀', 'ظرفیت بار استاتیکی C₀'), 'kN'),
   ];
@@ -60,12 +72,14 @@ export function productSpecifications(product: BearingProduct, fa: boolean): Pro
     ['speedGreaseRpm', t('Grease speed', 'سرعت گریس')],
     ['speedOilRpm', t('Oil speed', 'سرعت روغن')],
   ];
-  for (const [key, label] of speeds) {
-    const row = numeric(key, label, 'rpm');
-    if (row.quantity) rows.push(row);
+  if (product.category !== 'lubricant') {
+    for (const [key, label] of speeds) {
+      const row = numeric(key, label, 'rpm');
+      if (row.quantity) rows.push(row);
+    }
+    if (!rows.some(row => row.key === 'speedLimitingRpm'))
+      rows.push(numeric('speedLimitingRpm', t('Limiting speed', 'سرعت حدی'), 'rpm'));
   }
-  if (product.category !== 'lubricant' && !rows.some(row => row.key === 'speedLimitingRpm'))
-    rows.push(numeric('speedLimitingRpm', t('Limiting speed', 'سرعت حدی'), 'rpm'));
   if (product.category !== 'lubricant') rows.push(
     { key: fa ? 'cageMaterialFa' : 'cageMaterialEn', label: t('Cage', 'قفسه'), value: product[fa ? 'cageMaterialFa' : 'cageMaterialEn'] || '—' },
     { key: fa ? 'sealingFa' : 'sealingEn', label: t('Sealing', 'آب‌بندی'), value: product[fa ? 'sealingFa' : 'sealingEn'] || '—' },

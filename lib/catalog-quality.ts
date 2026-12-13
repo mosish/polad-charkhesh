@@ -3,7 +3,7 @@ import type { BearingProduct } from '../domain/product';
 export const gapLabels = {
   image: ['Product photo missing', 'تصویر محصول ثبت نشده'],
   specifications: ['Specifications incomplete', 'مشخصات ناقص'],
-  documents: ['Product PDF missing', 'PDF محصول ثبت نشده'],
+  documents: ['Manufacturer PDF missing', 'PDF سازنده ثبت نشده'],
   sources: ['Source link missing', 'پیوند منبع ثبت نشده'],
   translations: ['Language content incomplete', 'محتوای زبان ناقص'],
 } as const;
@@ -17,11 +17,15 @@ export function productGaps(p: BearingProduct): CatalogGap[] {
   if ((p.category !== 'lubricant' && !(p.d > 0 && p.D > p.d && p.B > 0)) ||
       (rolling && (!(p.crKn > 0 && p.corKn > 0) ||
         !(p.speedLimitingRpm || p.speedGreaseRpm || p.speedOilRpm) ||
-        !p.cageMaterialEn?.trim() || !p.clearanceOptions?.length))) gaps.push('specifications');
+        !p.cageMaterialEn?.trim() || (usesRadialClearanceClass(p) && !p.clearanceOptions?.length)))) gaps.push('specifications');
   if (!p.pdfUrl?.trim()) gaps.push('documents');
   if (!p.technicalSources?.some(source => source.url?.trim() && source.reference?.trim())) gaps.push('sources');
   if (![p.nameEn, p.nameFa, p.descriptionEn, p.descriptionFa].every(text => text?.trim())) gaps.push('translations');
   return gaps;
+}
+
+function usesRadialClearanceClass(p: BearingProduct) {
+  return p.schematicType !== 'tapered' && p.schematicType !== 'thrust' && p.schematicType !== 'spherical-thrust';
 }
 /** Discovery suggestions only, never a mechanical interchangeability claim. */
 export function relatedComponents(p: BearingProduct, catalog: BearingProduct[], limit = 3) {
@@ -42,7 +46,7 @@ export function catalogReview(p:BearingProduct){
  if(['ball','roller','spherical','cylindrical','thrust'].includes(p.category)){
   for(const field of ['crKn','corKn'] as const)if(!(p[field]>0))missingFields.push(field);
   if(![p.speedLimitingRpm,p.speedGreaseRpm,p.speedOilRpm].some(value=>value&&value>0))missingFields.push('operating speed');
-  if(!p.clearanceOptions?.length)missingFields.push('clearanceOptions');
+  if(usesRadialClearanceClass(p)&&!p.clearanceOptions?.length)missingFields.push('clearanceOptions');
   for(const field of ['cageMaterialEn','cageMaterialFa','sealingEn','sealingFa'] as const)if(!p[field]?.trim())missingFields.push(field);
  }
  for(const field of ['nameEn','nameFa','descriptionEn','descriptionFa'] as const)if(!p[field]?.trim())missingFields.push(field);

@@ -20,7 +20,7 @@ import { usePlatform, DataState } from './Context';
 import Dialog from './Dialog';
 import { Schematic } from './Schematic';
 import ProductSpecificationTable from './ProductSpecificationTable';
-import { productHeading } from '../../domain/product-presentation';
+import { companyDatasheetPath, productHeading } from '../../domain/product-presentation';
 import { hubPath, productHub } from '../../domain/catalog-hubs';
 import TechnicalText from './TechnicalText';
 const BearingScene = lazy(() => import('./HeroBearingScene'));
@@ -260,7 +260,11 @@ export function TechnicalContent({
       </div>
       {full&&<section id="product-explorer" className="product-explorer"><button className="button" aria-expanded={view} onClick={()=>{ setStartExploded(false); setView(!view); }}>{view?t('Close geometry view','بستن نمای هندسی'):t('Explore product geometry','بررسی هندسه محصول')}</button>{view&&<BearingViewer key={`${startExploded?'exploded':'assembled'}-${viewerReset}`} p={p} rpm={rpm} onRpmChange={setRpm} initialExploded={startExploded}/>}</section>}
       <ManufacturerLibrary brands={p.brands}/>
-      <section className="product-documents"><h3>{t('Product documents','اسناد محصول')}</h3>{p.pdfUrl?<a className="button" href={p.pdfUrl} target="_blank" rel="noreferrer">{t('Open attached product PDF','باز کردن PDF محصول')} ↗</a>:<p className="muted">{t('No manufacturer PDF attached yet. The generated datasheet summarizes this catalog record.','هنوز PDF سازنده پیوست نشده است. دیتاشیت تولیدشده خلاصه اطلاعات این رکورد است.')}</p>}</section>
+      <section className="product-documents">
+        <h3>{t('Product documents', 'اسناد محصول')}</h3>
+        <a className="button" href={companyDatasheetPath(p)}>{t('Company datasheet (PDF)', 'دیتاشیت شرکت (PDF)')}</a>
+        {p.pdfUrl && <a className="button" href={p.pdfUrl} target="_blank" rel="noreferrer">{t('Manufacturer PDF', 'PDF سازنده')} ↗</a>}
+      </section>
       <div className="source-note">
         <strong>{t('Technical provenance', 'منشأ اطلاعات فنی')}</strong>
         <p>
